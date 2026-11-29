@@ -5,8 +5,8 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeyMslfLamw3n1tULtw
 // Pengaturan jadwal buka & tutup form (zona waktu Asia/Makassar / WITA, atau null jika tidak dibatasi)
 const FORM_TIMEZONE = "Asia/Makassar";
 const FORM_SCHEDULE = {
-  openAt: "2026-11-26T00:00:00",
-  closeAt: "2026-11-28T23:59:59" // contoh: "2026-11-29T23:59:59"
+  openAt: "2027-11-26T00:00:00",
+  closeAt: "2027-11-28T23:59:59" // contoh: "2026-11-29T23:59:59"
 };
 const form = document.getElementById("formPendaftaran");
 const nikError = document.getElementById('nik-error');
