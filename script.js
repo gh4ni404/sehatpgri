@@ -1,6 +1,13 @@
 // const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFwJo0NgeDlRv0C8hz3LJGQP1hx-XrTWH5Ln7ATklUQAnOhNFJRoG0RUDwlwvueDBDGA/exec";
 // const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeyMslfLamw3n1tULtwn3PNCQuQapHN130iJQOua9Ofh8D467SYM-5mAptdJWTQ6fR/exec";
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeyMslfLamw3n1tULtwn3PNCQuQapHN130iJQOua9Ofh8D467SYM-5mAptdJWTQ6fR/exec";
+
+// Pengaturan jadwal buka & tutup form (zona waktu Asia/Makassar / WITA, atau null jika tidak dibatasi)
+const FORM_TIMEZONE = "Asia/Makassar";
+const FORM_SCHEDULE = {
+  openAt: "2026-11-26T00:00:00",
+  closeAt: "2026-11-28T23:59:59" // contoh: "2026-11-29T23:59:59"
+};
 const form = document.getElementById("formPendaftaran");
 const nikError = document.getElementById('nik-error');
 const nikSuccess = document.getElementById('nik-success');
@@ -102,6 +109,13 @@ nikInput.addEventListener('input', async function () {
 
 form.addEventListener("submit", async function (e) {
   e.preventDefault();
+
+  const scheduleState = getFormScheduleState();
+  if (!scheduleState.isOpen) {
+    applyFormSchedule();
+    alert(scheduleState.message);
+    return;
+  }
 
   const nik = nikInput.value.trim();
   if (nik.length !== 16 || !/^\d+$/.test(nik)) {
@@ -504,6 +518,67 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+function formatInMakassar(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: FORM_TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type)?.value || '00';
+  const hour = get('hour') === '24' ? '00' : get('hour');
+  return `${get('year')}-${get('month')}-${get('day')}T${hour}:${get('minute')}:${get('second')}`;
+}
+
+function normalizeScheduleDate(value) {
+  if (!value) return null;
+  const raw = String(value).trim().replace(' ', 'T');
+  if (/(Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
+    const parsed = new Date(raw);
+    return Number.isNaN(parsed.getTime()) ? null : formatInMakassar(parsed);
+  }
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(raw)
+    ? (raw.length === 16 ? `${raw}:00` : raw)
+    : null;
+}
+
+function getFormScheduleState(now = new Date()) {
+  const nowMakassar = formatInMakassar(now);
+  const openMakassar = normalizeScheduleDate(FORM_SCHEDULE.openAt);
+  if (openMakassar && nowMakassar < openMakassar) {
+    return { isOpen: false, message: 'Pendaftaran belum dibuka.' };
+  }
+  const closeMakassar = normalizeScheduleDate(FORM_SCHEDULE.closeAt);
+  if (closeMakassar && nowMakassar > closeMakassar) {
+    return { isOpen: false, message: 'Pendaftaran telah ditutup, sampai jumpa di acara Jalan Sehat PGRI.' };
+  }
+  return { isOpen: true, message: '' };
+}
+
+function applyFormSchedule() {
+  const state = getFormScheduleState();
+  if (state.isOpen) return;
+
+  const controls = form.querySelectorAll('input, select, textarea, button');
+  controls.forEach((el) => {
+    el.disabled = true;
+  });
+
+  let notice = document.getElementById('form-schedule-notice');
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.id = 'form-schedule-notice';
+    notice.className = 'mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm font-medium text-amber-800';
+    form.prepend(notice);
+  }
+  notice.textContent = state.message;
+}
+
+applyFormSchedule();
 loadInstansiOptions(true);
 
 if (window.location.hash === '#cek-nik' && btnCekNik) {
