@@ -317,14 +317,20 @@ const INSTANSI_ABBREV_RULES = [
 ];
 
 function normalizeInstansi(value) {
-  let text = String(value || '').trim().replace(/\s+/g, ' ').toUpperCase();
-  if (!text) return '';
-
-  text = text
-    .replace(/\b(TK|SD|SMP|SMA|SMK|SLB|MI|MTS|MA|MIN|MTSN|MAN|SDN|SMPN|SMAN|SMKN|SLBN)\./g, '$1 ')
-    .replace(/\bN\.\s*/g, 'N ')
+  let text = String(value || '')
+    .replace(/[‘’`´]/g, "'")
+    .replace(/["“”]/g, ' ')
+    .replace(/,{1,}/g, ' ')
+    .replace(/[^A-Za-z0-9\s'\/-]/g, ' ')
+    .replace(/'{2,}/g, "'")
+    .replace(/-{2,}/g, '-')
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/\/{2,}/g, '/')
+    .replace(/^['/-]+|['/-]+$/g, '')
+    .trim()
     .replace(/\s+/g, ' ')
-    .trim();
+    .toUpperCase();
+  if (!text) return '';
 
   for (const [pattern, replacement] of INSTANSI_ABBREV_RULES) {
     text = text.replace(pattern, replacement);
@@ -400,7 +406,7 @@ function renderInstansiDropdown(query) {
     const li = document.createElement('li');
     li.className = 'px-3 py-2 cursor-pointer bg-green-50 hover:bg-green-100 text-green-700 font-medium border-t border-gray-100';
     li.dataset.optionValue = normalizedQuery;
-    li.textContent = `+ Gunakan "${normalizedQuery}" (sekolah baru)`;
+    li.textContent = `Tambah sekolah baru: "${normalizedQuery}"`;
     li.addEventListener('click', () => selectInstansiOption(normalizedQuery));
     instansiDropdown.appendChild(li);
   } else if (filtered.length === 0) {

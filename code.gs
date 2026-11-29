@@ -1370,14 +1370,20 @@ const INSTANSI_ABBREV_RULES = [
 ];
 
 function formatCanonicalInstansi(value) {
-  let text = String(value || '').trim().replace(/\s+/g, ' ').toUpperCase();
-  if (!text) return '';
-
-  text = text
-    .replace(/\b(TK|SD|SMP|SMA|SMK|SLB|MI|MTS|MA|MIN|MTSN|MAN|SDN|SMPN|SMAN|SMKN|SLBN)\./g, '$1 ')
-    .replace(/\bN\.\s*/g, 'N ')
+  let text = String(value || '')
+    .replace(/[‘’`´]/g, "'")
+    .replace(/["“”]/g, ' ')
+    .replace(/,{1,}/g, ' ')
+    .replace(/[^A-Za-z0-9\s'\/-]/g, ' ')
+    .replace(/'{2,}/g, "'")
+    .replace(/-{2,}/g, '-')
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/\/{2,}/g, '/')
+    .replace(/^['/-]+|['/-]+$/g, '')
+    .trim()
     .replace(/\s+/g, ' ')
-    .trim();
+    .toUpperCase();
+  if (!text) return '';
 
   for (const [pattern, replacement] of INSTANSI_ABBREV_RULES) {
     text = text.replace(pattern, replacement);
@@ -1394,7 +1400,7 @@ function resolveCanonicalInstansi(sheet, rawInstansi) {
   for (let i = 1; i < data.length; i++) {
     const existing = String(data[i][5] || '').trim().replace(/\s+/g, ' ');
     if (existing && formatCanonicalInstansi(existing) === canonical) {
-      return existing === existing.toUpperCase() ? existing : canonical;
+      return canonical;
     }
   }
   return canonical;
