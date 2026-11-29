@@ -123,6 +123,16 @@ def canonical_school_name(name: str) -> str:
     return u
 
 
+def normalize_phone_digits(raw_phone: str) -> str:
+    s = str(raw_phone or "").strip()
+    if not s:
+        return ""
+    try:
+        return str(int(float(s)))
+    except Exception:
+        return re.sub(r"\D", "", s)
+
+
 def main() -> None:
     with zipfile.ZipFile(XLSX_PATH, "r") as z:
         shared: list[str] = []
@@ -153,12 +163,19 @@ def main() -> None:
 
     cabang_counter: Counter[str] = Counter()
     cabang_schools: dict[str, set[str]] = defaultdict(set)
+    cabang_returning: Counter[str] = Counter()
+    cabang_daily: dict[str, Counter[str]] = defaultdict(Counter)
+
     daily_counter: Counter[str] = Counter()
     hourly_counter: Counter[int] = Counter()
     gender_counter: Counter[str] = Counter()
     age_counter: Counter[str] = Counter()
     jenjang_2026_counter: Counter[str] = Counter()
     jenjang_2025_counter: Counter[str] = Counter()
+    jenjang_gender: dict[str, Counter[str]] = defaultdict(Counter)
+    jenjang_ages: dict[str, list[int]] = defaultdict(list)
+    jenjang_age_groups: dict[str, Counter[str]] = defaultdict(Counter)
+
     status_sekolah_counter: Counter[str] = Counter()
     jalur_sekolah_counter: Counter[str] = Counter()
     wilayah_ktp_counter: Counter[str] = Counter()
@@ -168,12 +185,21 @@ def main() -> None:
     instansi_counter: Counter[str] = Counter()
     instansi_display: dict[str, Counter[str]] = defaultdict(Counter)
     instansi_cabang: dict[str, Counter[str]] = defaultdict(Counter)
+
+    canonical_counter: Counter[str] = Counter()
     canonical_variants: dict[str, Counter[str]] = defaultdict(Counter)
+    canonical_cabang: dict[str, Counter[str]] = defaultdict(Counter)
 
     raw_inst_list: list[str] = []
     niks_2026: set[str] = set()
     niks_2025: set[str] = set()
     timestamps: list[datetime.datetime] = []
+
+    nik_valid_count = 0
+    nik_invalid_format = 0
+    nik_invalid_date = 0
+    phone_valid_count = 0
+    phone_invalid_count = 0
 
     for row in rows_2025:
         nik25 = re.sub(r"\D", "", str(row.get("C", "")))
@@ -188,42 +214,58 @@ def main() -> None:
 
     for row in rows_2026:
         dt = excel_serial_to_dt(row.get("A", ""))
+        date_str = ""
         if dt is not None:
             timestamps.append(dt)
-            daily_counter[dt.strftime("%Y-%m-%d")] += 1
+            date_str = dt.strftime("%Y-%m-%d")
+            daily_counter[date_str] += 1
             hourly_counter[dt.hour] += 1
 
         cabang = row.get("J", "").strip() or "Tidak Diketahui"
         cabang_counter[cabang] += 1
+        if date_str:
+            cabang_daily[cabang][date_str] += 1
 
         wa_st = row.get("I", "").strip() or "TIDAK_DIKETAHUI"
         wa_2026_counter[wa_st] += 1
 
+        phone_digits = normalize_phone_digits(row.get("G", ""))
+        if 9 <= len(phone_digits) <= 14:
+            phone_valid_count += 1
+        else:
+            phone_invalid_count += 1
+
         raw_inst_orig = row.get("F", "")
         raw_inst = re.sub(r"\s+", " ", raw_inst_orig.strip())
+        jenjang = classify_instansi(raw_inst) if raw_inst else "Lainnya / Dinas"
+        jenjang_2026_counter[jenjang] += 1
+
         if raw_inst:
             raw_inst_list.append(raw_inst_orig)
             key = normalize_instansi_key(raw_inst)
             canon = canonical_school_name(raw_inst)
             if canon:
                 cabang_schools[cabang].add(canon)
+                canonical_counter[canon] += 1
                 canonical_variants[canon][raw_inst] += 1
+                canonical_cabang[canon][cabang] += 1
 
             instansi_counter[key] += 1
             instansi_display[key][raw_inst] += 1
             instansi_cabang[key][cabang] += 1
-            jenjang_2026_counter[classify_instansi(raw_inst)] += 1
             st_sek, jlr_sek = classify_status_dan_jalur(raw_inst)
             status_sekolah_counter[st_sek] += 1
             jalur_sekolah_counter[jlr_sek] += 1
         else:
-            jenjang_2026_counter["Lainnya / Dinas"] += 1
             status_sekolah_counter["Belum Teridentifikasi"] += 1
             jalur_sekolah_counter["Lainnya / Dinas"] += 1
 
         nik = re.sub(r"\D", "", str(row.get("C", "")))
         if len(nik) == 16:
             niks_2026.add(nik)
+            if nik in niks_2025:
+                cabang_returning[cabang] += 1
+
             prefix4 = nik[:4]
             if prefix4 in KABUPATEN_CODES:
                 wilayah_ktp_counter[KABUPATEN_CODES[prefix4]] += 1
@@ -236,35 +278,56 @@ def main() -> None:
             mm = int(nik[8:10])
             yy = int(nik[10:12])
             if 1 <= dd <= 31 and 1 <= mm <= 12:
-                gender_counter["Laki-laki"] += 1
+                g_label = "Laki-laki"
+                nik_valid_count += 1
             elif 41 <= dd <= 71 and 1 <= mm <= 12:
-                gender_counter["Perempuan"] += 1
+                g_label = "Perempuan"
+                nik_valid_count += 1
             else:
-                gender_counter["Tidak Diketahui"] += 1
+                g_label = "Tidak Diketahui"
+                nik_invalid_date += 1
+
+            gender_counter[g_label] += 1
+            jenjang_gender[jenjang][g_label] += 1
 
             birth_year = 2000 + yy if yy <= 10 else 1900 + yy
             age = 2026 - birth_year
+            if 15 <= age <= 75:
+                jenjang_ages[jenjang].append(age)
             if age < 30:
-                age_counter["< 30 tahun"] += 1
+                a_label = "< 30 tahun"
             elif age < 40:
-                age_counter["30–39 tahun"] += 1
+                a_label = "30–39 tahun"
             elif age < 50:
-                age_counter["40–49 tahun"] += 1
+                a_label = "40–49 tahun"
             elif age <= 75:
-                age_counter["50+ tahun"] += 1
+                a_label = "50+ tahun"
             else:
-                age_counter["Tidak Diketahui"] += 1
+                a_label = "Tidak Diketahui"
+            age_counter[a_label] += 1
+            jenjang_age_groups[jenjang][a_label] += 1
         else:
+            nik_invalid_format += 1
             wilayah_ktp_counter["Tidak Diketahui"] += 1
             gender_counter["Tidak Diketahui"] += 1
+            jenjang_gender[jenjang]["Tidak Diketahui"] += 1
             age_counter["Tidak Diketahui"] += 1
+            jenjang_age_groups[jenjang]["Tidak Diketahui"] += 1
 
     min_ts = min(timestamps) if timestamps else None
     max_ts = max(timestamps) if timestamps else None
+    peak_date_str = daily_counter.most_common(1)[0][0] if daily_counter else ""
+    peak_date_label = (
+        datetime.datetime.strptime(peak_date_str, "%Y-%m-%d").strftime("%d %b %Y")
+        if peak_date_str
+        else "-"
+    )
 
     per_cabang = []
     for cabang, count in cabang_counter.most_common():
         sekolah_unik = len(cabang_schools.get(cabang, set()))
+        ret_count = cabang_returning.get(cabang, 0)
+        peak_count = cabang_daily[cabang].get(peak_date_str, 0) if peak_date_str else 0
         per_cabang.append(
             {
                 "cabang": cabang,
@@ -272,6 +335,10 @@ def main() -> None:
                 "persentase": round((count / total_2026) * 100, 2) if total_2026 else 0,
                 "sekolah_unik": sekolah_unik,
                 "rata_rata_per_sekolah": round(count / sekolah_unik, 1) if sekolah_unik else 0,
+                "peserta_berulang": ret_count,
+                "persentase_retensi": round((ret_count / count) * 100, 1) if count else 0,
+                "pendaftar_puncak": peak_count,
+                "persentase_puncak": round((peak_count / count) * 100, 1) if count else 0,
             }
         )
 
@@ -305,6 +372,19 @@ def main() -> None:
             }
         )
 
+    top_instansi_kanonik = []
+    for canon, count in canonical_counter.most_common(50):
+        main_cabang = canonical_cabang[canon].most_common(1)[0][0]
+        top_instansi_kanonik.append(
+            {
+                "instansi": canon,
+                "cabang": main_cabang,
+                "jenjang": classify_instansi(canon),
+                "jumlah": count,
+                "jumlah_variasi": len(canonical_variants[canon]),
+            }
+        )
+
     age_order = ["< 30 tahun", "30–39 tahun", "40–49 tahun", "50+ tahun", "Tidak Diketahui"]
     usia_distribusi = [
         {"kelompok": k, "jumlah": age_counter.get(k, 0)}
@@ -329,11 +409,36 @@ def main() -> None:
         for j in all_jenjang
     ]
 
+    gender_per_jenjang = [
+        {
+            "jenjang": j["jenjang"],
+            "laki_laki": jenjang_gender[j["jenjang"]].get("Laki-laki", 0),
+            "perempuan": jenjang_gender[j["jenjang"]].get("Perempuan", 0),
+            "tidak_diketahui": jenjang_gender[j["jenjang"]].get("Tidak Diketahui", 0),
+        }
+        for j in jenjang_distribusi
+    ]
+
+    usia_per_jenjang = []
+    for j in jenjang_distribusi:
+        j_name = j["jenjang"]
+        ages = jenjang_ages.get(j_name, [])
+        avg_age = round(sum(ages) / len(ages), 1) if ages else 0
+        usia_per_jenjang.append(
+            {
+                "jenjang": j_name,
+                "rata_rata_usia": avg_age,
+                "kurang_30": jenjang_age_groups[j_name].get("< 30 tahun", 0),
+                "u30_39": jenjang_age_groups[j_name].get("30–39 tahun", 0),
+                "u40_49": jenjang_age_groups[j_name].get("40–49 tahun", 0),
+                "u50_plus": jenjang_age_groups[j_name].get("50+ tahun", 0),
+            }
+        )
+
     overlap_nik = len(niks_2026 & niks_2025)
     peserta_baru = len(niks_2026 - niks_2025)
     alumni_belum = len(niks_2025 - niks_2026)
 
-    # Kualitas & variasi penulisan nama sekolah
     pattern_checks = [
         ("Awalan 'UPT'", r"(?i)\bUPT\b"),
         ("Tanda Hubung (-)", r"-"),
@@ -372,6 +477,8 @@ def main() -> None:
         for canon, variants in multi_variants[:12]
     ]
 
+    ktp_bone = wilayah_ktp_counter.get("Kab. Bone", 0)
+
     payload = {
         "metadata": {
             "event": "Jalan Sehat PGRI Bone Beramal 2026",
@@ -381,12 +488,15 @@ def main() -> None:
                 "mulai": min_ts.strftime("%d %b %Y %H:%M") if min_ts else "-",
                 "terakhir": max_ts.strftime("%d %b %Y %H:%M") if max_ts else "-",
             },
+            "hari_puncak": peak_date_label,
             "total_peserta_2026": total_2026,
             "total_peserta_2025": total_2025,
             "jumlah_cabang": len(cabang_counter),
             "jumlah_instansi_unik": len(instansi_counter),
             "jumlah_sekolah_kanonik": len(canonical_variants),
             "rata_rata_per_cabang": round(total_2026 / len(cabang_counter), 1) if cabang_counter else 0,
+            "ktp_bone_jumlah": ktp_bone,
+            "ktp_bone_persen": round((ktp_bone / total_2026) * 100, 1) if total_2026 else 0,
         },
         "retensi": {
             "peserta_berulang": overlap_nik,
@@ -402,6 +512,8 @@ def main() -> None:
             "gender": gender_distribusi,
             "usia": usia_distribusi,
             "wilayah_ktp": [{"wilayah": k, "jumlah": v} for k, v in wilayah_ktp_counter.most_common()],
+            "gender_per_jenjang": gender_per_jenjang,
+            "usia_per_jenjang": usia_per_jenjang,
         },
         "jenjang_instansi": jenjang_distribusi,
         "status_instansi": {
@@ -413,6 +525,13 @@ def main() -> None:
             "antrean_wa_total": len(rows_wa_queue),
             "antrean_wa_status": [{"status": k, "jumlah": v} for k, v in wa_queue_counter.most_common()],
         },
+        "kualitas_input": {
+            "nik_valid": nik_valid_count,
+            "nik_tanggal_tidak_standar": nik_invalid_date,
+            "nik_bukan_16_digit": nik_invalid_format,
+            "telepon_valid": phone_valid_count,
+            "telepon_tidak_standar": phone_invalid_count,
+        },
         "kualitas_instansi": {
             "total_teks_unik_mentah": len(instansi_counter),
             "total_sekolah_kanonik": len(canonical_variants),
@@ -421,6 +540,7 @@ def main() -> None:
             "contoh_variasi": contoh_variasi,
         },
         "top_instansi": top_instansi,
+        "top_instansi_kanonik": top_instansi_kanonik,
     }
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
@@ -428,8 +548,8 @@ def main() -> None:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Generated {OUT_PATH}: {total_2026} records, {len(canonical_variants)} canonical schools "
-        f"({len(multi_variants)} with variants), {overlap_nik} returning participants"
+        f"Generated {OUT_PATH}: {total_2026} records, {len(canonical_variants)} canonical schools, "
+        f"NIK valid={nik_valid_count}, phone valid={phone_valid_count}"
     )
 
 
