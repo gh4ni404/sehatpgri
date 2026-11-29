@@ -1,0 +1,16 @@
+{
+  "right-index-finger": {
+    "id": "7308192010000002",
+    "name": "Mohd. Abdul Ghani",
+    "finger": "right-index-finger",
+    "finger_label": "Telunjuk Kanan",
+    "enrolledAt": "29/11/2026 11:45:46"
+  },
+  "right-thumb": {
+    "id": "7308192010000002",
+    "name": "Mohd. Abdul Ghani",
+    "finger": "right-thumb",
+    "finger_label": "Jempol Kanan",
+    "enrolledAt": "29/11/2026 11:51:46"
+  }
+}

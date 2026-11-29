@@ -1,11 +1,7 @@
-const DP_VENDOR_ID = 0x05ba;
-const DP_PRODUCT_ID = 0x000a;
-const DB_KEY = "pgri_fingerprint_db";
-
-let usbDevice = null;
-let bulkInEndpoint = null;
-let interruptInEndpoint = null;
-let pendingEnrollTemplate = null;
+const API_BASE =
+  window.location.origin.startsWith("http") && window.location.port === "8765"
+    ? ""
+    : "http://127.0.0.1:8765";
 
 const escapeHtml = (str) =>
   String(str ?? "")
@@ -16,14 +12,14 @@ const escapeHtml = (str) =>
     .replace(/'/g, "&#39;");
 
 function appendLog(msg) {
-  const logEl = document.getElementById("usb-log");
+  const logEl = document.getElementById("fprint-log");
   const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
   logEl.textContent += `[${time}] ${msg}\n`;
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-function showUsbAlert(type, message) {
-  const el = document.getElementById("usb-alert");
+function showBridgeAlert(type, message) {
+  const el = document.getElementById("bridge-alert");
   el.className = "mt-3 rounded-xl border px-4 py-3 text-xs";
   if (type === "error") {
     el.classList.add("bg-red-50", "border-red-200", "text-red-700");
@@ -36,474 +32,202 @@ function showUsbAlert(type, message) {
   el.classList.remove("hidden");
 }
 
-function hideUsbAlert() {
-  document.getElementById("usb-alert").classList.add("hidden");
+function hideBridgeAlert() {
+  document.getElementById("bridge-alert").classList.add("hidden");
 }
 
-function loadDb() {
-  try {
-    return JSON.parse(localStorage.getItem(DB_KEY) || "[]");
-  } catch {
-    return [];
-  }
+function setBusy(busy) {
+  document.getElementById("btn-enroll").disabled = busy;
+  document.getElementById("btn-verify").disabled = busy;
+  document.getElementById("btn-refresh-status").disabled = busy;
 }
 
-function saveDb(list) {
-  localStorage.setItem(DB_KEY, JSON.stringify(list));
-  renderDbTable();
-}
-
-function updateConnectionUi(connected) {
-  const statusEl = document.getElementById("usb-status");
-  const infoEl = document.getElementById("usb-device-info");
-  const epEl = document.getElementById("usb-endpoint-info");
-  const btnConn = document.getElementById("btn-connect-usb");
-  const btnDisc = document.getElementById("btn-disconnect-usb");
-
-  if (connected && usbDevice) {
-    statusEl.textContent = "Terhubung (WebUSB)";
-    statusEl.className = "font-semibold text-green-700";
-    infoEl.textContent = `${usbDevice.manufacturerName || "DigitalPersona"} – ${usbDevice.productName || "Fingerprint Reader"} (${usbDevice.vendorId.toString(16).padStart(4, "0")}:${usbDevice.productId.toString(16).padStart(4, "0")})`;
-    epEl.textContent = `Bulk IN: ${bulkInEndpoint ?? "-"} | Interrupt IN: ${interruptInEndpoint ?? "-"}`;
-    btnConn.disabled = true;
-    btnConn.classList.add("opacity-50", "cursor-not-allowed");
-    btnDisc.disabled = false;
-  } else {
-    statusEl.textContent = "Belum terhubung";
-    statusEl.className = "font-semibold text-amber-700";
-    infoEl.textContent = "-";
-    epEl.textContent = "-";
-    btnConn.disabled = false;
-    btnConn.classList.remove("opacity-50", "cursor-not-allowed");
-    btnDisc.disabled = true;
-  }
-}
-
-async function connectUsbDevice() {
-  hideUsbAlert();
-  if (!("usb" in navigator)) {
-    showUsbAlert(
-      "error",
-      "Browser ini tidak mendukung WebUSB atau halaman tidak dibuka lewat localhost/HTTPS. Gunakan Chrome/Edge melalui http://localhost atau HTTPS."
-    );
-    appendLog("ERROR: navigator.usb tidak tersedia.");
-    return;
-  }
+async function refreshStatus() {
+  const statusEl = document.getElementById("device-status");
+  const nameEl = document.getElementById("device-name");
+  const slotsEl = document.getElementById("device-slots");
 
   try {
-    appendLog("Meminta akses perangkat USB 05ba:000a...");
-    const device = await navigator.usb.requestDevice({
-      filters: [{ vendorId: DP_VENDOR_ID, productId: DP_PRODUCT_ID }],
-    });
-
-    await device.open();
-    if (device.configuration === null) {
-      await device.selectConfiguration(1);
+    const res = await fetch(`${API_BASE}/api/status`);
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Gagal memeriksa status fprintd.");
     }
 
-    const iface = device.configuration.interfaces[0];
-    await device.claimInterface(iface.interfaceNumber);
-
-    bulkInEndpoint = null;
-    interruptInEndpoint = null;
-    const alt = iface.alternate;
-    for (const ep of alt.endpoints) {
-      if (ep.direction === "in" && ep.type === "bulk") {
-        bulkInEndpoint = ep.endpointNumber;
-      } else if (ep.direction === "in" && ep.type === "interrupt") {
-        interruptInEndpoint = ep.endpointNumber;
-      }
-    }
-
-    usbDevice = device;
-    updateConnectionUi(true);
-    appendLog(
-      `Terhubung ke ${device.productName || "05ba:000a"} (Serial: ${device.serialNumber || "-"}, Bulk IN: ${bulkInEndpoint}, Int IN: ${interruptInEndpoint})`
-    );
-    showUsbAlert("success", "Perangkat DigitalPersona (05ba:000a) berhasil terhubung via WebUSB.");
-  } catch (err) {
-    appendLog(`Gagal menghubungkan USB: ${err.name} - ${err.message}`);
-    if (err.name === "NotFoundError") {
-      showUsbAlert("warn", "Pemilihan perangkat dibatalkan.");
-    } else if (err.name === "SecurityError" || err.name === "NetworkError") {
-      showUsbAlert(
-        "error",
-        `Akses USB ditolak oleh sistem operasi (${err.message}). Pada Linux tanpa driver/udev rule khusus, perangkat 05ba:000a mungkin memblokir akses langsung dari browser atau sedang diklaim modul kernel.`
-      );
+    hideBridgeAlert();
+    if (data.connected) {
+      statusEl.textContent = "Siap (Bridge & Sensor Aktif)";
+      statusEl.className = "font-semibold text-green-700";
     } else {
-      showUsbAlert("error", `Gagal membuka perangkat: ${err.message}`);
+      statusEl.textContent = "Bridge aktif, sensor tidak terdeteksi";
+      statusEl.className = "font-semibold text-amber-700";
     }
-  }
-}
 
-async function disconnectUsbDevice() {
-  if (!usbDevice) return;
-  try {
-    await usbDevice.close();
-  } catch {
-    // ignore close error
-  }
-  appendLog("Koneksi perangkat USB diputuskan.");
-  usbDevice = null;
-  bulkInEndpoint = null;
-  interruptInEndpoint = null;
-  updateConnectionUi(false);
-}
-
-function drawBytesToCanvas(canvas, bytes) {
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width;
-  const h = canvas.height;
-  const imgData = ctx.createImageData(w, h);
-  const totalPixels = w * h;
-
-  for (let i = 0; i < totalPixels; i++) {
-    const v = bytes[i % bytes.length];
-    const p = i * 4;
-    imgData.data[p] = v;
-    imgData.data[p + 1] = v;
-    imgData.data[p + 2] = v;
-    imgData.data[p + 3] = 255;
-  }
-  ctx.putImageData(imgData, 0, 0);
-}
-
-function extractTemplateFromCanvas(canvas) {
-  const ctx = canvas.getContext("2d");
-  const w = canvas.width;
-  const h = canvas.height;
-  const imgData = ctx.getImageData(0, 0, w, h).data;
-
-  const gridCols = 8;
-  const gridRows = 8;
-  const cellW = Math.floor(w / gridCols);
-  const cellH = Math.floor(h / gridRows);
-  const vector = [];
-
-  for (let gy = 0; gy < gridRows; gy++) {
-    for (let gx = 0; gx < gridCols; gx++) {
-      let sum = 0;
-      let count = 0;
-      for (let y = gy * cellH; y < (gy + 1) * cellH; y++) {
-        for (let x = gx * cellW; x < (gx + 1) * cellW; x++) {
-          const idx = (y * w + x) * 4;
-          const gray = (imgData[idx] + imgData[idx + 1] + imgData[idx + 2]) / 3;
-          sum += gray;
-          count++;
-        }
-      }
-      vector.push(Number((sum / (count * 255)).toFixed(4)));
-    }
-  }
-
-  let hash = 2166136261;
-  for (let i = 0; i < vector.length; i++) {
-    hash ^= Math.round(vector[i] * 255);
-    hash = Math.imul(hash, 16777619);
-  }
-  const signature = (hash >>> 0).toString(16).toUpperCase().padStart(8, "0");
-  return { vector, signature };
-}
-
-function cosineSimilarity(a, b) {
-  if (!a || !b || a.length !== b.length) return 0;
-  let dot = 0;
-  let magA = 0;
-  let magB = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    magA += a[i] * a[i];
-    magB += b[i] * b[i];
-  }
-  const denom = Math.sqrt(magA) * Math.sqrt(magB);
-  return denom ? (dot / denom) * 100 : 0;
-}
-
-async function transferWithTimeout(promise, ms = 4000) {
-  return Promise.race([
-    promise,
-    new Promise((_, reject) =>
-      setTimeout(() => reject(new Error("Timeout menunggu data dari sensor (4 detik).")), ms)
-    ),
-  ]);
-}
-
-async function captureFromUsb(canvas) {
-  if (!usbDevice) {
-    throw new Error("Perangkat belum terhubung. Klik 'Hubungkan Perangkat USB' terlebih dahulu atau gunakan tombol 'Muat Gambar'.");
-  }
-
-  appendLog("Mengirim perintah baca ke perangkat 05ba:000a...");
-
-  // Upaya inisialisasi kontrol standar U.are.U (vendor request)
-  try {
-    await usbDevice.controlTransferOut(
-      {
-        requestType: "vendor",
-        recipient: "device",
-        request: 0x04,
-        value: 0x0001,
-        index: 0x0000,
-      },
-      new Uint8Array([0x01])
+    nameEl.textContent = data.device || "-";
+    slotsEl.textContent = `${data.user} (${data.enrolled_fingers.length} / 10 jari terdaftar)`;
+    renderTable(data.participants || []);
+  } catch (err) {
+    statusEl.textContent = "Server bridge belum aktif";
+    statusEl.className = "font-semibold text-red-700";
+    nameEl.textContent = "-";
+    slotsEl.textContent = "-";
+    showBridgeAlert(
+      "error",
+      "Server bridge lokal belum berjalan. Jalankan di terminal: python3 scripts/fingerprint_server.py lalu muat ulang halaman ini."
     );
-  } catch (ctrlErr) {
-    appendLog(`Catatan controlTransferOut: ${ctrlErr.message}`);
+    appendLog(`Status error: ${err.message}`);
   }
-
-  const endpoint = bulkInEndpoint ?? interruptInEndpoint;
-  if (!endpoint) {
-    throw new Error("Endpoint IN USB tidak ditemukan pada perangkat.");
-  }
-
-  const chunks = [];
-  let totalBytes = 0;
-  const targetBytes = canvas.width * canvas.height;
-
-  try {
-    for (let i = 0; i < 6 && totalBytes < targetBytes; i++) {
-      const res = await transferWithTimeout(usbDevice.transferIn(endpoint, 16384), 3500);
-      if (res && res.data && res.data.byteLength > 0) {
-        const arr = new Uint8Array(res.data.buffer);
-        chunks.push(arr);
-        totalBytes += arr.length;
-        appendLog(`Menerima paket ${i + 1}: ${arr.length} byte`);
-      } else {
-        break;
-      }
-    }
-  } catch (readErr) {
-    if (totalBytes === 0) {
-      throw new Error(
-        `Perangkat terhubung tetapi tidak mengirim frame gambar (${readErr.message}). Perangkat DigitalPersona 05ba:000a menggunakan protokol biner/enkripsi proprietary sehingga tanpa driver/SDK lokal, browser tidak selalu mendapat frame mentah.`
-      );
-    }
-  }
-
-  if (totalBytes === 0) {
-    throw new Error("Tidak ada byte data yang diterima dari sensor. Pastikan jari sudah ditempelkan atau gunakan 'Muat Gambar' untuk uji alur.");
-  }
-
-  const combined = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const ch of chunks) {
-    combined.set(ch, offset);
-    offset += ch.length;
-  }
-
-  drawBytesToCanvas(canvas, combined);
-  return extractTemplateFromCanvas(canvas);
 }
 
-function loadImageToCanvas(file, canvas) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(extractTemplateFromCanvas(canvas));
-      };
-      img.onerror = () => reject(new Error("File gambar tidak valid."));
-      img.src = reader.result;
-    };
-    reader.onerror = () => reject(new Error("Gagal membaca file."));
-    reader.readAsDataURL(file);
-  });
-}
-
-function renderDbTable() {
-  const db = loadDb();
-  document.getElementById("db-count").textContent = db.length;
+function renderTable(participants) {
+  document.getElementById("db-count").textContent = participants.length;
   const tbody = document.getElementById("tbody-fingerprints");
 
-  if (db.length === 0) {
+  if (participants.length === 0) {
     tbody.innerHTML =
-      '<tr><td colspan="7" class="py-6 text-center text-gray-400">Belum ada sidik jari yang didaftarkan.</td></tr>';
+      '<tr><td colspan="6" class="py-6 text-center text-gray-400">Belum ada sidik jari yang didaftarkan di fprintd.</td></tr>';
     return;
   }
 
-  tbody.innerHTML = db
+  tbody.innerHTML = participants
     .map(
       (item, idx) => `
       <tr class="hover:bg-slate-50">
         <td class="py-2.5 px-3 text-gray-400">${idx + 1}</td>
         <td class="py-2.5 px-3 font-mono text-xs text-gray-700">${escapeHtml(item.id)}</td>
         <td class="py-2.5 px-3 font-medium text-gray-900">${escapeHtml(item.name)}</td>
-        <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.finger)}</td>
-        <td class="py-2.5 px-3 font-mono text-xs text-green-700">${escapeHtml(item.signature)}</td>
-        <td class="py-2.5 px-3 text-xs text-gray-500">${escapeHtml(item.createdAt)}</td>
+        <td class="py-2.5 px-3 text-gray-600">${escapeHtml(item.finger_label)} <span class="text-[11px] text-gray-400">(${escapeHtml(item.finger)})</span></td>
+        <td class="py-2.5 px-3 text-xs text-gray-500">${escapeHtml(item.enrolledAt)}</td>
         <td class="py-2.5 px-3 text-right">
-          <button type="button" data-delete-idx="${idx}"
+          <button type="button" data-delete-finger="${escapeHtml(item.finger)}"
             class="text-xs text-red-600 hover:underline">Hapus</button>
         </td>
       </tr>`
     )
     .join("");
 
-  tbody.querySelectorAll("button[data-delete-idx]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.deleteIdx);
-      const list = loadDb();
-      list.splice(idx, 1);
-      saveDb(list);
+  tbody.querySelectorAll("button[data-delete-finger]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await deleteFinger(btn.dataset.deleteFinger);
     });
   });
 }
 
-function verifyTemplate(template) {
-  const db = loadDb();
-  const resEl = document.getElementById("verify-result");
-  resEl.classList.remove("hidden");
-
-  if (db.length === 0) {
-    resEl.className = "rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800";
-    resEl.textContent = "Database sidik jari masih kosong. Silakan daftarkan sidik jari terlebih dahulu.";
-    return;
-  }
-
-  let best = null;
-  let bestScore = -1;
-  for (const item of db) {
-    const score = cosineSimilarity(template.vector, item.vector);
-    if (score > bestScore) {
-      bestScore = score;
-      best = item;
-    }
-  }
-
-  const scoreFixed = bestScore.toFixed(1);
-  if (best && bestScore >= 95) {
-    resEl.className = "rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-900";
-    resEl.innerHTML = `
-      <p class="font-bold text-green-800 mb-1">✅ Sidik Jari Cocok (${scoreFixed}%)</p>
-      <p class="text-xs"><b>Nama:</b> ${escapeHtml(best.name)}</p>
-      <p class="text-xs"><b>NIK / ID:</b> ${escapeHtml(best.id)}</p>
-      <p class="text-xs"><b>Jari:</b> ${escapeHtml(best.finger)}</p>
-    `;
-  } else {
-    resEl.className = "rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-800";
-    resEl.innerHTML = `
-      <p class="font-bold mb-1">❌ Tidak Ditemukan Kecocokan Memadai</p>
-      <p>Kemiripan tertinggi: <b>${scoreFixed}%</b> (${best ? escapeHtml(best.name) : "-"})</p>
-    `;
+async function deleteFinger(finger = "") {
+  try {
+    setBusy(true);
+    const res = await fetch(`${API_BASE}/api/delete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ finger }),
+    });
+    const data = await res.json();
+    appendLog(data.output || (finger ? `Hapus slot ${finger}` : "Hapus semua sidik jari"));
+    await refreshStatus();
+  } catch (err) {
+    appendLog(`Delete error: ${err.message}`);
+  } finally {
+    setBusy(false);
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderDbTable();
-  updateConnectionUi(false);
+  refreshStatus();
 
-  document.getElementById("btn-connect-usb").addEventListener("click", connectUsbDevice);
-  document.getElementById("btn-disconnect-usb").addEventListener("click", disconnectUsbDevice);
+  document.getElementById("btn-refresh-status").addEventListener("click", refreshStatus);
   document.getElementById("btn-clear-log").addEventListener("click", () => {
-    document.getElementById("usb-log").textContent = "";
+    document.getElementById("fprint-log").textContent = "";
   });
 
-  if ("usb" in navigator) {
-    navigator.usb.addEventListener("disconnect", (ev) => {
-      if (usbDevice && ev.device === usbDevice) {
-        appendLog("Perangkat USB dicabut.");
-        usbDevice = null;
-        bulkInEndpoint = null;
-        interruptInEndpoint = null;
-        updateConnectionUi(false);
-      }
-    });
-  }
-
-  const canvasEnroll = document.getElementById("canvas-enroll");
-  const enrollInfo = document.getElementById("enroll-scan-info");
-  const btnSaveEnroll = document.getElementById("btn-save-enroll");
-
-  document.getElementById("btn-scan-enroll").addEventListener("click", async () => {
-    try {
-      enrollInfo.textContent = "Memindai dari perangkat...";
-      const tpl = await captureFromUsb(canvasEnroll);
-      pendingEnrollTemplate = tpl;
-      enrollInfo.textContent = `Berhasil dipindai (Signature: ${tpl.signature})`;
-      btnSaveEnroll.disabled = false;
-    } catch (err) {
-      enrollInfo.textContent = err.message;
-      appendLog(`Scan Enroll Error: ${err.message}`);
-    }
-  });
-
-  document.getElementById("file-enroll").addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const tpl = await loadImageToCanvas(file, canvasEnroll);
-      pendingEnrollTemplate = tpl;
-      enrollInfo.textContent = `Gambar dimuat (Signature: ${tpl.signature})`;
-      btnSaveEnroll.disabled = false;
-      appendLog(`Gambar sidik jari dimuat untuk pendaftaran (${tpl.signature}).`);
-    } catch (err) {
-      enrollInfo.textContent = err.message;
-    }
-  });
-
-  document.getElementById("form-enroll").addEventListener("submit", (e) => {
+  const enrollStatus = document.getElementById("enroll-status");
+  document.getElementById("form-enroll").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!pendingEnrollTemplate) return;
-
     const id = document.getElementById("enroll-id").value.trim();
     const name = document.getElementById("enroll-name").value.trim();
     const finger = document.getElementById("enroll-finger").value;
     if (!id || !name) return;
 
-    const db = loadDb();
-    db.unshift({
-      id,
-      name,
-      finger,
-      signature: pendingEnrollTemplate.signature,
-      vector: pendingEnrollTemplate.vector,
-      createdAt: new Date().toLocaleString("id-ID"),
-    });
-    saveDb(db);
+    enrollStatus.className = "rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs text-sky-800";
+    enrollStatus.textContent = "⏳ Tempelkan & angkat jari Anda beberapa kali (~5x) pada sensor DigitalPersona...";
+    enrollStatus.classList.remove("hidden");
+    appendLog(`Memulai enroll untuk ${name} (${finger})...`);
+    setBusy(true);
 
-    pendingEnrollTemplate = null;
-    btnSaveEnroll.disabled = true;
-    enrollInfo.textContent = "Tersimpan! Siap untuk pindaian berikutnya.";
-    e.target.reset();
-    appendLog(`Sidik jari ${name} (${finger}) tersimpan.`);
-  });
-
-  const canvasVerify = document.getElementById("canvas-verify");
-  const verifyInfo = document.getElementById("verify-scan-info");
-
-  document.getElementById("btn-scan-verify").addEventListener("click", async () => {
     try {
-      verifyInfo.textContent = "Membaca dari perangkat...";
-      const tpl = await captureFromUsb(canvasVerify);
-      verifyInfo.textContent = `Terbaca (Signature: ${tpl.signature})`;
-      verifyTemplate(tpl);
+      const res = await fetch(`${API_BASE}/api/enroll`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, name, finger }),
+      });
+      const data = await res.json();
+      if (data.output) appendLog(data.output);
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Pendaftaran sidik jari gagal.");
+      }
+
+      enrollStatus.className = "rounded-xl border border-green-200 bg-green-50 p-3 text-xs text-green-800";
+      enrollStatus.textContent = `✅ ${data.message} (${name} – ${finger})`;
+      e.target.reset();
+      await refreshStatus();
     } catch (err) {
-      verifyInfo.textContent = err.message;
-      appendLog(`Scan Verify Error: ${err.message}`);
+      enrollStatus.className = "rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700";
+      enrollStatus.textContent = `❌ ${err.message}`;
+    } finally {
+      setBusy(false);
     }
   });
 
-  document.getElementById("file-verify").addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const verifyResult = document.getElementById("verify-result");
+  document.getElementById("btn-verify").addEventListener("click", async () => {
+    const finger = document.getElementById("verify-finger").value;
+    verifyResult.className = "rounded-xl border border-sky-200 bg-sky-50 p-4 text-xs text-sky-800";
+    verifyResult.textContent = "⏳ Tempelkan jari pada sensor DigitalPersona (coba ulang otomatis hingga 3x jika belum pas)...";
+    verifyResult.classList.remove("hidden");
+    appendLog(`Memulai verifikasi (target: ${finger}, maks 3x)...`);
+    setBusy(true);
+
     try {
-      const tpl = await loadImageToCanvas(file, canvasVerify);
-      verifyInfo.textContent = `Gambar dimuat (Signature: ${tpl.signature})`;
-      verifyTemplate(tpl);
+      const res = await fetch(`${API_BASE}/api/verify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ finger, max_attempts: 3 }),
+      });
+      const data = await res.json();
+      if (data.output) appendLog(data.output);
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Verifikasi gagal.");
+      }
+
+      if (data.matched) {
+        const p = data.participant;
+        const attemptNote = data.attempts > 1 ? ` (percobaan ke-${data.attempts})` : "";
+        verifyResult.className = "rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-900";
+        verifyResult.innerHTML = p
+          ? `
+            <p class="font-bold text-green-800 mb-1">✅ Sidik Jari Cocok!${attemptNote}</p>
+            <p class="text-xs"><b>Nama:</b> ${escapeHtml(p.name)}</p>
+            <p class="text-xs"><b>NIK / ID:</b> ${escapeHtml(p.id)}</p>
+            <p class="text-xs"><b>Slot Jari:</b> ${escapeHtml(p.finger_label)}</p>
+          `
+          : `<p class="font-bold text-green-800">✅ Sidik jari cocok di fprintd (${escapeHtml(data.finger_label)})${attemptNote}.</p>`;
+      } else {
+        verifyResult.className = "rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-800";
+        verifyResult.textContent = `❌ Sidik jari tidak cocok setelah ${data.attempts || 1}x percobaan.`;
+      }
     } catch (err) {
-      verifyInfo.textContent = err.message;
+      verifyResult.className = "rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700";
+      verifyResult.textContent = `❌ ${err.message}`;
+    } finally {
+      setBusy(false);
     }
   });
 
-  document.getElementById("btn-clear-db").addEventListener("click", () => {
-    if (confirm("Hapus seluruh data sidik jari tersimpan di browser ini?")) {
-      saveDb([]);
-      document.getElementById("verify-result").classList.add("hidden");
+  document.getElementById("btn-clear-db").addEventListener("click", async () => {
+    if (confirm("Hapus seluruh sidik jari yang terdaftar di fprintd?")) {
+      await deleteFinger("");
+      verifyResult.classList.add("hidden");
     }
   });
 });
