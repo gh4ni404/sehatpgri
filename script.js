@@ -499,3 +499,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 loadInstansiOptions(true);
+
+if (window.location.hash === '#cek-nik' && btnCekNik) {
+  btnCekNik.click();
+}

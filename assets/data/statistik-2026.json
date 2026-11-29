@@ -1,0 +1,643 @@
+{
+  "metadata": {
+    "event": "Jalan Sehat PGRI Bone Beramal 2026",
+    "subtitle": "HUT PGRI ke-81 & HGN 2026 Bersama KORPRI",
+    "sumber": "PGRI Sehat Data 2026.xlsx",
+    "rentang_waktu": {
+      "mulai": "26 Nov 2026 22:31",
+      "terakhir": "29 Nov 2026 07:43"
+    },
+    "total_peserta_2026": 6886,
+    "total_peserta_2025": 7494,
+    "jumlah_cabang": 27,
+    "jumlah_instansi_unik": 1848,
+    "rata_rata_per_cabang": 255.0
+  },
+  "per_cabang": [
+    {
+      "cabang": "Tanete Riattang",
+      "jumlah": 432,
+      "persentase": 6.27
+    },
+    {
+      "cabang": "Libureng",
+      "jumlah": 412,
+      "persentase": 5.98
+    },
+    {
+      "cabang": "Sibulue",
+      "jumlah": 373,
+      "persentase": 5.42
+    },
+    {
+      "cabang": "Barebbo",
+      "jumlah": 335,
+      "persentase": 4.86
+    },
+    {
+      "cabang": "Kahu",
+      "jumlah": 331,
+      "persentase": 4.81
+    },
+    {
+      "cabang": "Awangpone",
+      "jumlah": 299,
+      "persentase": 4.34
+    },
+    {
+      "cabang": "Dua Boccoe",
+      "jumlah": 299,
+      "persentase": 4.34
+    },
+    {
+      "cabang": "Bengo",
+      "jumlah": 283,
+      "persentase": 4.11
+    },
+    {
+      "cabang": "Tanete Riattang Timur",
+      "jumlah": 279,
+      "persentase": 4.05
+    },
+    {
+      "cabang": "Tanete Riattang Barat",
+      "jumlah": 275,
+      "persentase": 3.99
+    },
+    {
+      "cabang": "Tellu Siattinge",
+      "jumlah": 274,
+      "persentase": 3.98
+    },
+    {
+      "cabang": "Cina",
+      "jumlah": 270,
+      "persentase": 3.92
+    },
+    {
+      "cabang": "Mare",
+      "jumlah": 263,
+      "persentase": 3.82
+    },
+    {
+      "cabang": "Palakka",
+      "jumlah": 254,
+      "persentase": 3.69
+    },
+    {
+      "cabang": "Kajuara",
+      "jumlah": 252,
+      "persentase": 3.66
+    },
+    {
+      "cabang": "Cenrana",
+      "jumlah": 250,
+      "persentase": 3.63
+    },
+    {
+      "cabang": "Ponre",
+      "jumlah": 243,
+      "persentase": 3.53
+    },
+    {
+      "cabang": "Lappariaja",
+      "jumlah": 239,
+      "persentase": 3.47
+    },
+    {
+      "cabang": "Amali",
+      "jumlah": 209,
+      "persentase": 3.04
+    },
+    {
+      "cabang": "Ulaweng",
+      "jumlah": 203,
+      "persentase": 2.95
+    },
+    {
+      "cabang": "Ajangale",
+      "jumlah": 199,
+      "persentase": 2.89
+    },
+    {
+      "cabang": "Bontocani",
+      "jumlah": 192,
+      "persentase": 2.79
+    },
+    {
+      "cabang": "Lamuru",
+      "jumlah": 190,
+      "persentase": 2.76
+    },
+    {
+      "cabang": "Patimpeng",
+      "jumlah": 172,
+      "persentase": 2.5
+    },
+    {
+      "cabang": "Tonra",
+      "jumlah": 132,
+      "persentase": 1.92
+    },
+    {
+      "cabang": "Salomekko",
+      "jumlah": 129,
+      "persentase": 1.87
+    },
+    {
+      "cabang": "Tellu Limpoe",
+      "jumlah": 97,
+      "persentase": 1.41
+    }
+  ],
+  "tren_harian": [
+    {
+      "tanggal": "2026-11-26",
+      "label": "26 Nov 2026",
+      "harian": 119,
+      "kumulatif": 119
+    },
+    {
+      "tanggal": "2026-11-27",
+      "label": "27 Nov 2026",
+      "harian": 4276,
+      "kumulatif": 4395
+    },
+    {
+      "tanggal": "2026-11-28",
+      "label": "28 Nov 2026",
+      "harian": 2042,
+      "kumulatif": 6437
+    },
+    {
+      "tanggal": "2026-11-29",
+      "label": "29 Nov 2026",
+      "harian": 449,
+      "kumulatif": 6886
+    }
+  ],
+  "tren_jam": [
+    {
+      "jam": "00:00",
+      "jumlah": 43
+    },
+    {
+      "jam": "01:00",
+      "jumlah": 31
+    },
+    {
+      "jam": "02:00",
+      "jumlah": 22
+    },
+    {
+      "jam": "03:00",
+      "jumlah": 44
+    },
+    {
+      "jam": "04:00",
+      "jumlah": 89
+    },
+    {
+      "jam": "05:00",
+      "jumlah": 296
+    },
+    {
+      "jam": "06:00",
+      "jumlah": 478
+    },
+    {
+      "jam": "07:00",
+      "jumlah": 556
+    },
+    {
+      "jam": "08:00",
+      "jumlah": 850
+    },
+    {
+      "jam": "09:00",
+      "jumlah": 927
+    },
+    {
+      "jam": "10:00",
+      "jumlah": 794
+    },
+    {
+      "jam": "11:00",
+      "jumlah": 449
+    },
+    {
+      "jam": "12:00",
+      "jumlah": 322
+    },
+    {
+      "jam": "13:00",
+      "jumlah": 260
+    },
+    {
+      "jam": "14:00",
+      "jumlah": 198
+    },
+    {
+      "jam": "15:00",
+      "jumlah": 144
+    },
+    {
+      "jam": "16:00",
+      "jumlah": 141
+    },
+    {
+      "jam": "17:00",
+      "jumlah": 146
+    },
+    {
+      "jam": "18:00",
+      "jumlah": 204
+    },
+    {
+      "jam": "19:00",
+      "jumlah": 202
+    },
+    {
+      "jam": "20:00",
+      "jumlah": 214
+    },
+    {
+      "jam": "21:00",
+      "jumlah": 200
+    },
+    {
+      "jam": "22:00",
+      "jumlah": 160
+    },
+    {
+      "jam": "23:00",
+      "jumlah": 116
+    }
+  ],
+  "demografi": {
+    "gender": [
+      {
+        "gender": "Perempuan",
+        "jumlah": 5229
+      },
+      {
+        "gender": "Laki-laki",
+        "jumlah": 1608
+      },
+      {
+        "gender": "Tidak Diketahui",
+        "jumlah": 49
+      }
+    ],
+    "usia": [
+      {
+        "kelompok": "< 30 tahun",
+        "jumlah": 750
+      },
+      {
+        "kelompok": "30–39 tahun",
+        "jumlah": 1905
+      },
+      {
+        "kelompok": "40–49 tahun",
+        "jumlah": 2489
+      },
+      {
+        "kelompok": "50+ tahun",
+        "jumlah": 1700
+      },
+      {
+        "kelompok": "Tidak Diketahui",
+        "jumlah": 42
+      }
+    ]
+  },
+  "jenjang_instansi": [
+    {
+      "jenjang": "SD / MI",
+      "jumlah": 4544
+    },
+    {
+      "jenjang": "SMP / MTs",
+      "jumlah": 1319
+    },
+    {
+      "jenjang": "TK / PAUD / RA",
+      "jumlah": 513
+    },
+    {
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 396
+    },
+    {
+      "jenjang": "Lainnya / Dinas",
+      "jumlah": 113
+    },
+    {
+      "jenjang": "SLB",
+      "jumlah": 1
+    }
+  ],
+  "top_instansi": [
+    {
+      "instansi": "MTSN 3 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SMP / MTs",
+      "jumlah": 46
+    },
+    {
+      "instansi": "SMPN 1 TELLU SIATTINGE",
+      "cabang": "Tellu Siattinge",
+      "jenjang": "SMP / MTs",
+      "jumlah": 30
+    },
+    {
+      "instansi": "SMAN 13 BONE",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 28
+    },
+    {
+      "instansi": "SMAN 12 BONE",
+      "cabang": "Sibulue",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 27
+    },
+    {
+      "instansi": "SMPN 1 WATAMPONE",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SMP / MTs",
+      "jumlah": 27
+    },
+    {
+      "instansi": "SMKN 3 BONE",
+      "cabang": "Libureng",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 26
+    },
+    {
+      "instansi": "MAN 3 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 23
+    },
+    {
+      "instansi": "SMPN 4 WATAMPONE",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SMP / MTs",
+      "jumlah": 23
+    },
+    {
+      "instansi": "SMKN 9 BONE",
+      "cabang": "Ponre",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 22
+    },
+    {
+      "instansi": "SMPN 1 KAJUARA",
+      "cabang": "Kajuara",
+      "jenjang": "SMP / MTs",
+      "jumlah": 20
+    },
+    {
+      "instansi": "SMPN 2 KAJUARA",
+      "cabang": "Kajuara",
+      "jenjang": "SMP / MTs",
+      "jumlah": 20
+    },
+    {
+      "instansi": "SMAN 28 BONE",
+      "cabang": "Ponre",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 20
+    },
+    {
+      "instansi": "SMPN 6 WATAMPONE",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SMP / MTs",
+      "jumlah": 19
+    },
+    {
+      "instansi": "UPT SDN 24 MACANANG",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SD / MI",
+      "jumlah": 19
+    },
+    {
+      "instansi": "MIN 6 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SD / MI",
+      "jumlah": 18
+    },
+    {
+      "instansi": "UPT SD INPRES 12/79 POLEWALI",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SD / MI",
+      "jumlah": 17
+    },
+    {
+      "instansi": "SMPN 2 WATAMPONE",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SMPN 1 AMALI",
+      "cabang": "Amali",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SD INPRES 6/75 KADING",
+      "cabang": "Barebbo",
+      "jenjang": "SD / MI",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SMPN 3 WATAMPONE",
+      "cabang": "Tanete Riattang Timur",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SMPN 3 DUA BOCCOE",
+      "cabang": "Dua Boccoe",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SMPN 1 KAHU",
+      "cabang": "Kahu",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
+    },
+    {
+      "instansi": "SMPN 8 WATAMPONE",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SMP / MTs",
+      "jumlah": 15
+    },
+    {
+      "instansi": "SMAN 23 BONE",
+      "cabang": "Bontocani",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 15
+    },
+    {
+      "instansi": "SMP AMIR ISLAM PANYULA",
+      "cabang": "Tanete Riattang Timur",
+      "jenjang": "SMP / MTs",
+      "jumlah": 15
+    },
+    {
+      "instansi": "SDN 27 PASSIPPO",
+      "cabang": "Palakka",
+      "jenjang": "SD / MI",
+      "jumlah": 14
+    },
+    {
+      "instansi": "SDN 14 BIRU",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SD / MI",
+      "jumlah": 14
+    },
+    {
+      "instansi": "SMPN 1 ULAWENG",
+      "cabang": "Ulaweng",
+      "jenjang": "SMP / MTs",
+      "jumlah": 14
+    },
+    {
+      "instansi": "UPT SMPN 1 KAHU",
+      "cabang": "Kahu",
+      "jenjang": "SMP / MTs",
+      "jumlah": 14
+    },
+    {
+      "instansi": "MI AL IKRAM BULU KASA",
+      "cabang": "Lappariaja",
+      "jenjang": "SD / MI",
+      "jumlah": 14
+    },
+    {
+      "instansi": "SMPN 1 PATIMPENG",
+      "cabang": "Patimpeng",
+      "jenjang": "SMP / MTs",
+      "jumlah": 13
+    },
+    {
+      "instansi": "UPT SD INPRES 12/79 LONRAE",
+      "cabang": "Tanete Riattang Timur",
+      "jenjang": "SD / MI",
+      "jumlah": 13
+    },
+    {
+      "instansi": "UPT SMPN 4 SIBULUE",
+      "cabang": "Sibulue",
+      "jenjang": "SMP / MTs",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SDN 23 JEPPE'E",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SD / MI",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SMPN 2 AWANGPONE",
+      "cabang": "Awangpone",
+      "jenjang": "SMP / MTs",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SMAN 6 BONE",
+      "cabang": "Kahu",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SMPN 7 WATAMPONE",
+      "cabang": "Tanete Riattang Timur",
+      "jenjang": "SMP / MTs",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SMKN 7 BONE",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 13
+    },
+    {
+      "instansi": "SMPN 2 LIBURENG",
+      "cabang": "Libureng",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN 2 CINA",
+      "cabang": "Cina",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SDN 34 LEMOAPE",
+      "cabang": "Palakka",
+      "jenjang": "SD / MI",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN 3 AWANGPONE",
+      "cabang": "Awangpone",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN 1 SIBULUE",
+      "cabang": "Sibulue",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN 1 LIBURENG",
+      "cabang": "Libureng",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN 2 LAPPARIAJA",
+      "cabang": "Bengo",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN SATAP 4 LAMURU",
+      "cabang": "Lamuru",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "UPT SMPN 1 LAMURU",
+      "cabang": "Lamuru",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SDN 280 PALAKKA",
+      "cabang": "Kahu",
+      "jenjang": "SD / MI",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMPN SATAP 3 BAREBBO",
+      "cabang": "Barebbo",
+      "jenjang": "SMP / MTs",
+      "jumlah": 12
+    },
+    {
+      "instansi": "SMAN 11 BONE",
+      "cabang": "Libureng",
+      "jenjang": "SMA / SMK / MA",
+      "jumlah": 12
+    }
+  ]
+}
