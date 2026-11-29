@@ -49,11 +49,14 @@
           <!-- Poster / Banner Event -->
           <img src="assets/images/banner-sehat-2026.jpeg" alt="[ Area Gambar / Banner Event ]" id="poster-img"
             class="w-full h-auto max-h-[580px] object-contain rounded-lg">
+          <div id="poster-coming-soon" class="hidden text-center px-6 py-12">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-widest uppercase text-gray-400">Coming Soon</span>
+          </div>
           <!-- Event Not Ready yet! -->
         </div>
       </div>
       <div class="md:col-span-6 flex">
-        <div class="w-full h-full bg-white p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-center">
+        <div id="formCard" class="w-full h-full bg-white p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-sm flex flex-col justify-center">
           <div class="text-center mb-5">
             <p class="text-[11px] font-semibold tracking-wider uppercase text-green-700 bg-green-50 border border-green-100 inline-block px-3 py-1 rounded-full mb-2">
               Jalan Sehat PGRI Bone Beramal 2026
@@ -179,11 +182,11 @@
             </div>
           </form>
         </div>
-        <!-- <div id="drop-area hidden"
-          class="h-full rounded-lg border-gray-200 flex flex-col items-center justify-center bg-white checker">
-          <p class="text-sm text-gray-500 text-center mb-4">Pendaftaran Telah Ditutup,
+        <div id="registration-closed-card"
+          class="hidden w-full h-full rounded-2xl border border-gray-200/80 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center bg-white checker">
+          <p id="registration-closed-message" class="text-sm text-gray-500 text-center mb-4">Pendaftaran Telah Ditutup,
             Sampai Jumpa Di acara Jalan Sehat PGRI.</p>
-        </div> -->
+        </div>
       </div>
     </section>
 

@@ -550,36 +550,59 @@ function getFormScheduleState(now = new Date()) {
   const nowMakassar = formatInMakassar(now);
   const openMakassar = normalizeScheduleDate(FORM_SCHEDULE.openAt);
   if (openMakassar && nowMakassar < openMakassar) {
-    return { isOpen: false, message: 'Pendaftaran belum dibuka.' };
+    return {
+      isOpen: false,
+      reason: 'not_open',
+      message: 'Pendaftaran Belum Dibuka. Silakan kembali lagi saat pendaftaran dibuka.'
+    };
   }
   const closeMakassar = normalizeScheduleDate(FORM_SCHEDULE.closeAt);
   if (closeMakassar && nowMakassar > closeMakassar) {
-    return { isOpen: false, message: 'Pendaftaran telah ditutup, sampai jumpa di acara Jalan Sehat PGRI.' };
+    return {
+      isOpen: false,
+      reason: 'closed',
+      message: 'Pendaftaran Telah Ditutup, Sampai Jumpa Di acara Jalan Sehat PGRI.'
+    };
   }
-  return { isOpen: true, message: '' };
+  return { isOpen: true, reason: 'open', message: '' };
 }
 
 function applyFormSchedule() {
   const state = getFormScheduleState();
-  if (state.isOpen) return;
+  const formCard = document.getElementById('formCard');
+  const closedCard = document.getElementById('registration-closed-card');
+  const closedMessage = document.getElementById('registration-closed-message');
+  const posterImg = document.getElementById('poster-img');
+  const posterComingSoon = document.getElementById('poster-coming-soon');
+  const dropArea = document.getElementById('drop-area');
 
-  const controls = form.querySelectorAll('input, select, textarea, button');
-  controls.forEach((el) => {
-    el.disabled = true;
-  });
-
-  let notice = document.getElementById('form-schedule-notice');
-  if (!notice) {
-    notice = document.createElement('div');
-    notice.id = 'form-schedule-notice';
-    notice.className = 'mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm font-medium text-amber-800';
-    form.prepend(notice);
+  if (posterImg && dropArea) {
+    if (state.reason === 'not_open') {
+      posterImg.classList.add('hidden');
+      if (posterComingSoon) posterComingSoon.classList.remove('hidden');
+      dropArea.classList.add('min-h-[320px]');
+    } else {
+      posterImg.classList.remove('hidden');
+      if (posterComingSoon) posterComingSoon.classList.add('hidden');
+      dropArea.classList.remove('min-h-[320px]');
+    }
   }
-  notice.textContent = state.message;
+
+  if (state.isOpen) {
+    if (formCard) formCard.classList.remove('hidden');
+    if (closedCard) closedCard.classList.add('hidden');
+    return;
+  }
+
+  if (formCard) formCard.classList.add('hidden');
+  if (closedMessage) closedMessage.textContent = state.message;
+  if (closedCard) closedCard.classList.remove('hidden');
 }
 
 applyFormSchedule();
-loadInstansiOptions(true);
+if (getFormScheduleState().isOpen) {
+  loadInstansiOptions(true);
+}
 
 if (window.location.hash === '#cek-nik' && btnCekNik) {
   btnCekNik.click();
