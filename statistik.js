@@ -302,18 +302,20 @@ function renderCabangTable(perCabang, query = "") {
   const tbody = document.getElementById("tbody-cabang");
   if (filtered.length === 0) {
     tbody.innerHTML =
-      '<tr><td colspan="4" class="py-6 text-center text-gray-400">Cabang tidak ditemukan.</td></tr>';
+      '<tr><td colspan="6" class="py-6 text-center text-gray-400">Cabang tidak ditemukan.</td></tr>';
     return;
   }
 
   tbody.innerHTML = filtered
-    .map((item, idx) => {
+    .map((item) => {
       const rank = perCabang.indexOf(item) + 1;
       return `
         <tr class="hover:bg-slate-50 transition">
           <td class="py-2.5 px-3 text-gray-400 font-medium">${rank}</td>
           <td class="py-2.5 px-3 font-medium text-gray-800">${escapeHtml(item.cabang)}</td>
           <td class="py-2.5 px-3 text-right font-semibold text-gray-900">${fmtNumber(item.jumlah)}</td>
+          <td class="py-2.5 px-3 text-right text-gray-600">${fmtNumber(item.sekolah_unik)}</td>
+          <td class="py-2.5 px-3 text-right text-gray-600">${item.rata_rata_per_sekolah}</td>
           <td class="py-2.5 px-3 text-right text-gray-500">${item.persentase}%</td>
         </tr>
       `;
@@ -397,6 +399,197 @@ function setupControls(data) {
   filterJenjang.addEventListener("change", updateInstansi);
 }
 
+function renderRetensiSection(retensi) {
+  document.getElementById("ret-berulang").textContent = fmtNumber(retensi.peserta_berulang);
+  document.getElementById("ret-baru").textContent = fmtNumber(retensi.peserta_baru);
+  document.getElementById("ret-belum").textContent = fmtNumber(retensi.alumni_2025_belum_daftar);
+
+  const ctx = document.getElementById("chartRetensi").getContext("2d");
+  new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["Peserta Berulang (2025 & 2026)", "Peserta Baru 2026"],
+      datasets: [
+        {
+          data: [retensi.peserta_berulang, retensi.peserta_baru],
+          backgroundColor: ["#16a34a", "#0ea5e9"],
+          borderWidth: 2,
+          borderColor: "#ffffff",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "60%",
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: (c) => ` ${c.label}: ${fmtNumber(c.raw)} peserta`,
+          },
+        },
+      },
+    },
+  });
+
+  const ctxYoY = document.getElementById("chartJenjangYoY").getContext("2d");
+  const rows = retensi.perbandingan_jenjang;
+  new Chart(ctxYoY, {
+    type: "bar",
+    data: {
+      labels: rows.map((r) => r.jenjang),
+      datasets: [
+        {
+          label: "2025",
+          data: rows.map((r) => r.jumlah_2025),
+          backgroundColor: "#94a3b8",
+          borderRadius: 4,
+        },
+        {
+          label: "2026",
+          data: rows.map((r) => r.jumlah_2026),
+          backgroundColor: "#16a34a",
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: {
+          beginAtZero: true,
+          grid: { color: "#f1f5f9" },
+          ticks: { callback: (v) => fmtNumber(v) },
+        },
+      },
+    },
+  });
+}
+
+function renderStatusDanJalur(statusInstansi) {
+  const ctx = document.getElementById("chartStatusSekolah").getContext("2d");
+  const st = statusInstansi.status;
+  new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: st.map((s) => s.label),
+      datasets: [
+        {
+          data: st.map((s) => s.jumlah),
+          backgroundColor: ["#15803d", "#f59e0b", "#94a3b8"],
+          borderWidth: 2,
+          borderColor: "#ffffff",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: "58%",
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } },
+      },
+    },
+  });
+
+  const jalurEl = document.getElementById("jalur-summary");
+  jalurEl.innerHTML = statusInstansi.jalur
+    .map(
+      (j) => `
+      <div class="flex items-center justify-between">
+        <span class="text-gray-600">${escapeHtml(j.label)}</span>
+        <span class="font-semibold text-gray-900">${fmtNumber(j.jumlah)}</span>
+      </div>`
+    )
+    .join("");
+}
+
+function renderWilayahKtp(wilayahList, total) {
+  const el = document.getElementById("wilayah-ktp-list");
+  el.innerHTML = wilayahList
+    .map((w) => {
+      const pct = total ? ((w.jumlah / total) * 100).toFixed(1) : "0";
+      return `
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-gray-700 font-medium">${escapeHtml(w.wilayah)}</span>
+            <span class="text-gray-900 font-semibold">${fmtNumber(w.jumlah)} <span class="text-gray-400 font-normal">(${pct}%)</span></span>
+          </div>
+          <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div class="h-full bg-green-600 rounded-full" style="width: ${Math.min(Number(pct), 100)}%"></div>
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+function renderWaStatus(wa) {
+  const el = document.getElementById("wa-status-list");
+  const rows2026 = wa.status_2026
+    .map(
+      (s) => `
+      <div class="flex items-center justify-between bg-amber-50 border border-amber-100 rounded-xl px-3 py-2.5">
+        <div>
+          <p class="text-[11px] text-amber-700 font-medium">Data 2026 (tb_reg_sehat)</p>
+          <p class="font-semibold text-amber-900">${escapeHtml(s.status)}</p>
+        </div>
+        <span class="text-base font-bold text-amber-900">${fmtNumber(s.jumlah)}</span>
+      </div>`
+    )
+    .join("");
+
+  const rowsQueue = wa.antrean_wa_status
+    .map(
+      (s) => `
+      <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+        <div>
+          <p class="text-[11px] text-slate-500 font-medium">Antrean (whatsapp_queue)</p>
+          <p class="font-semibold text-slate-800">${escapeHtml(s.status)}</p>
+        </div>
+        <span class="text-base font-bold text-slate-900">${fmtNumber(s.jumlah)}</span>
+      </div>`
+    )
+    .join("");
+
+  el.innerHTML = rows2026 + rowsQueue;
+}
+
+function renderKualitasInstansi(kualitas) {
+  document.getElementById("kualitas-mentah").textContent = fmtNumber(kualitas.total_teks_unik_mentah);
+  document.getElementById("kualitas-kanonik").textContent = fmtNumber(kualitas.total_sekolah_kanonik);
+  document.getElementById("kualitas-multi").textContent = `${fmtNumber(kualitas.jumlah_sekolah_multi_variasi)} sekolah`;
+
+  document.getElementById("tbody-pola-karakter").innerHTML = kualitas.pola_karakter
+    .map(
+      (p) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2 px-3 font-medium text-gray-800">${escapeHtml(p.pola)}</td>
+        <td class="py-2 px-3 text-right font-semibold text-gray-900">${fmtNumber(p.jumlah_baris)}</td>
+        <td class="py-2 px-3 text-gray-500">${p.contoh.map((c) => `<code class="bg-slate-100 px-1 rounded">${escapeHtml(c)}</code>`).join(" ")}</td>
+      </tr>`
+    )
+    .join("");
+
+  document.getElementById("tbody-variasi-sekolah").innerHTML = kualitas.contoh_variasi
+    .map(
+      (v) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2 px-3 font-medium text-gray-800">${escapeHtml(v.nama_kanonik)}</td>
+        <td class="py-2 px-3 text-right font-semibold text-gray-900">${fmtNumber(v.total_peserta)}</td>
+        <td class="py-2 px-3 text-gray-600">${v.variasi
+          .map((item) => `<span class="inline-block bg-slate-100 rounded px-1.5 py-0.5 mr-1 mb-1">${escapeHtml(item.teks)} (${item.jumlah})</span>`)
+          .join("")}</td>
+      </tr>`
+    )
+    .join("");
+}
+
 async function initDashboard() {
   try {
     const res = await fetch(DATA_URL);
@@ -412,8 +605,13 @@ async function initDashboard() {
     renderUsiaChart(cachedData.demografi.usia);
     renderJenjangChart(cachedData.jenjang_instansi);
     renderJamChart(cachedData.tren_jam);
+    renderRetensiSection(cachedData.retensi);
+    renderStatusDanJalur(cachedData.status_instansi);
+    renderWilayahKtp(cachedData.demografi.wilayah_ktp, cachedData.metadata.total_peserta_2026);
+    renderWaStatus(cachedData.operasional_whatsapp);
     renderCabangTable(cachedData.per_cabang);
     renderInstansiTable(cachedData.top_instansi);
+    renderKualitasInstansi(cachedData.kualitas_instansi);
     setupControls(cachedData);
   } catch (err) {
     const statusEl = document.getElementById("dashboard-status");

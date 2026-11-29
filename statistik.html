@@ -191,14 +191,88 @@
       </div>
     </section>
 
+    <!-- Row 4: Retensi 2025 vs 2026 & Perbandingan Jenjang -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col justify-between">
+        <div>
+          <div class="mb-3">
+            <h2 class="text-base font-bold text-gray-900">Retensi Peserta (2025 vs 2026)</h2>
+            <p class="text-xs text-gray-500">Pencocokan NIK valid antara peserta 2025 dan 2026</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+            <div class="bg-green-50 border border-green-100 rounded-xl p-2.5">
+              <p class="text-[11px] text-green-700 font-medium">Berulang</p>
+              <p id="ret-berulang" class="text-base sm:text-lg font-bold text-green-800">-</p>
+            </div>
+            <div class="bg-sky-50 border border-sky-100 rounded-xl p-2.5">
+              <p class="text-[11px] text-sky-700 font-medium">Baru 2026</p>
+              <p id="ret-baru" class="text-base sm:text-lg font-bold text-sky-800">-</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-slate-600 font-medium">2025 Belum</p>
+              <p id="ret-belum" class="text-base sm:text-lg font-bold text-slate-700">-</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative h-56">
+          <canvas id="chartRetensi"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5">
+        <div class="mb-3">
+          <h2 class="text-base font-bold text-gray-900">Perbandingan Jenjang 2025 vs 2026</h2>
+          <p class="text-xs text-gray-500">Pertumbuhan partisipasi per jenjang sekolah antar tahun</p>
+        </div>
+        <div class="relative h-72">
+          <canvas id="chartJenjangYoY"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 5: Status Sekolah, Jalur, Wilayah KTP & Status WhatsApp -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5">
+        <div class="mb-3">
+          <h2 class="text-base font-bold text-gray-900">Status & Jalur Sekolah</h2>
+          <p class="text-xs text-gray-500">Negeri vs Swasta serta Dikdasmen vs Kemenag</p>
+        </div>
+        <div class="relative h-52 mb-3">
+          <canvas id="chartStatusSekolah"></canvas>
+        </div>
+        <div id="jalur-summary" class="space-y-1.5 text-xs border-t border-gray-100 pt-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5">
+        <div class="mb-3">
+          <h2 class="text-base font-bold text-gray-900">Sebaran Wilayah KTP</h2>
+          <p class="text-xs text-gray-500">Asal kabupaten/kota dari 4 digit awal NIK</p>
+        </div>
+        <div id="wilayah-ktp-list" class="space-y-2 text-xs max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col justify-between">
+        <div>
+          <div class="mb-3">
+            <h2 class="text-base font-bold text-gray-900">Status Operasional WhatsApp</h2>
+            <p class="text-xs text-gray-500">Monitoring antrean pengiriman notifikasi peserta</p>
+          </div>
+          <div id="wa-status-list" class="space-y-2.5 text-xs"></div>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-4 pt-3 border-t border-gray-100">
+          Sumber: kolom <code>status_whatsapp</code> (2026) &amp; sheet <code>whatsapp_queue</code>.
+        </p>
+      </div>
+    </section>
+
     <!-- Interactive Tables Row -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Table Per Cabang -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Rekapitulasi Cabang PGRI</h2>
-            <p class="text-xs text-gray-500">27 kecamatan peserta Jalan Sehat</p>
+            <h2 class="text-base font-bold text-gray-900">Rekapitulasi &amp; Cakupan Cabang PGRI</h2>
+            <p class="text-xs text-gray-500">Jumlah peserta, sekolah unik, dan rata-rata per sekolah</p>
           </div>
         </div>
         <input id="search-cabang" type="search" placeholder="Cari nama cabang..."
@@ -207,9 +281,11 @@
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-50 text-gray-600 sticky top-0 z-10 border-b border-gray-200">
               <tr>
-                <th class="py-2.5 px-3 font-semibold w-10">#</th>
+                <th class="py-2.5 px-3 font-semibold w-8">#</th>
                 <th class="py-2.5 px-3 font-semibold">Cabang PGRI</th>
                 <th class="py-2.5 px-3 font-semibold text-right">Peserta</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Sekolah</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Rata2</th>
                 <th class="py-2.5 px-3 font-semibold text-right">Porsi</th>
               </tr>
             </thead>
@@ -219,7 +295,7 @@
       </div>
 
       <!-- Table Top Instansi -->
-      <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col">
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-base font-bold text-gray-900">Top 50 Sekolah / Instansi</h2>
@@ -236,7 +312,7 @@
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-50 text-gray-600 sticky top-0 z-10 border-b border-gray-200">
               <tr>
-                <th class="py-2.5 px-3 font-semibold w-10">#</th>
+                <th class="py-2.5 px-3 font-semibold w-8">#</th>
                 <th class="py-2.5 px-3 font-semibold">Asal Sekolah / Instansi</th>
                 <th class="py-2.5 px-3 font-semibold">Cabang</th>
                 <th class="py-2.5 px-3 font-semibold">Jenjang</th>
@@ -244,6 +320,55 @@
               </tr>
             </thead>
             <tbody id="tbody-instansi" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 6: Kualitas & Variasi Penulisan Nama Sekolah -->
+    <section class="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-5 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">Analisis Kualitas &amp; Variasi Penulisan Nama Sekolah</h2>
+          <p class="text-xs text-gray-500">Temuan inkonsistensi penulisan, teks tambahan, dan karakter khusus pada kolom <code>instansi</code></p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">
+            Teks Mentah: <strong id="kualitas-mentah">-</strong>
+          </span>
+          <span class="bg-green-50 text-green-700 border border-green-100 px-3 py-1 rounded-full font-medium">
+            Sekolah Kanonik: <strong id="kualitas-kanonik">-</strong>
+          </span>
+          <span class="bg-amber-50 text-amber-700 border border-amber-100 px-3 py-1 rounded-full font-medium">
+            Multi-Variasi: <strong id="kualitas-multi">-</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 overflow-x-auto border border-gray-100 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-gray-600 border-b border-gray-200">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Pola Karakter / Teks Tambahan</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Baris</th>
+                <th class="py-2.5 px-3 font-semibold">Contoh di Data</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pola-karakter" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-6 overflow-x-auto border border-gray-100 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-gray-600 border-b border-gray-200">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Sekolah Sama (Kanonik)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Total</th>
+                <th class="py-2.5 px-3 font-semibold">Variasi Penulisan yang Ditemukan</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-variasi-sekolah" class="divide-y divide-gray-100"></tbody>
           </table>
         </div>
       </div>
