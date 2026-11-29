@@ -39,7 +39,7 @@ function renderMetadataAndKpis(data) {
   document.getElementById("event-subtitle").textContent = metadata.subtitle;
   document.getElementById("last-updated").textContent = metadata.rentang_waktu.terakhir;
   document.getElementById("data-source").textContent = metadata.sumber;
-  document.getElementById("peak-date-text").textContent = metadata.hari_puncak || "27 Nov 2026";
+  document.getElementById("peak-date-text").textContent = metadata.hari_puncak;
 
   const pctVs2025 = metadata.total_peserta_2025
     ? ((metadata.total_peserta_2026 / metadata.total_peserta_2025) * 100).toFixed(1)

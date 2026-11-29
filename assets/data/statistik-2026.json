@@ -3,50 +3,51 @@
     "event": "Jalan Sehat PGRI Bone Beramal 2026",
     "subtitle": "HUT PGRI ke-81 & HGN 2026 Bersama KORPRI",
     "sumber": "PGRI Sehat Data 2026.xlsx",
+    "sheet_utama": "tb_reg_sehat",
     "rentang_waktu": {
       "mulai": "26 Nov 2026 22:31",
-      "terakhir": "29 Nov 2026 07:43"
+      "terakhir": "29 Nov 2026 09:38"
     },
     "hari_puncak": "27 Nov 2026",
-    "total_peserta_2026": 6886,
+    "total_peserta_2026": 6982,
     "total_peserta_2025": 7494,
     "jumlah_cabang": 27,
-    "jumlah_instansi_unik": 1848,
-    "jumlah_sekolah_kanonik": 1526,
-    "rata_rata_per_cabang": 255.0,
-    "ktp_bone_jumlah": 6454,
-    "ktp_bone_persen": 93.7
+    "jumlah_instansi_unik": 1825,
+    "jumlah_sekolah_kanonik": 1525,
+    "rata_rata_per_cabang": 258.6,
+    "ktp_bone_jumlah": 6538,
+    "ktp_bone_persen": 93.6
   },
   "retensi": {
-    "peserta_berulang": 3886,
-    "peserta_baru": 2998,
-    "alumni_2025_belum_daftar": 3607,
-    "persentase_retensi_dari_2026": 56.4,
+    "peserta_berulang": 3926,
+    "peserta_baru": 3054,
+    "alumni_2025_belum_daftar": 3567,
+    "persentase_retensi_dari_2026": 56.2,
     "perbandingan_jenjang": [
       {
         "jenjang": "SD / MI",
-        "jumlah_2025": 3961,
-        "jumlah_2026": 4544
+        "jumlah_2025": 3962,
+        "jumlah_2026": 4591
       },
       {
         "jenjang": "SMP / MTs",
         "jumlah_2025": 1208,
-        "jumlah_2026": 1319
+        "jumlah_2026": 1371
       },
       {
         "jenjang": "TK / PAUD / RA",
         "jumlah_2025": 507,
-        "jumlah_2026": 513
+        "jumlah_2026": 519
       },
       {
         "jenjang": "SMA / SMK / MA",
         "jumlah_2025": 718,
-        "jumlah_2026": 396
+        "jumlah_2026": 399
       },
       {
         "jenjang": "Lainnya / Dinas",
-        "jumlah_2025": 1082,
-        "jumlah_2026": 113
+        "jumlah_2025": 1081,
+        "jumlah_2026": 101
       },
       {
         "jenjang": "SLB",
@@ -63,130 +64,130 @@
   "per_cabang": [
     {
       "cabang": "Tanete Riattang",
-      "jumlah": 432,
-      "persentase": 6.27,
+      "jumlah": 437,
+      "persentase": 6.26,
       "sekolah_unik": 92,
-      "rata_rata_per_sekolah": 4.7,
-      "peserta_berulang": 239,
-      "persentase_retensi": 55.3,
+      "rata_rata_per_sekolah": 4.8,
+      "peserta_berulang": 242,
+      "persentase_retensi": 55.4,
       "pendaftar_puncak": 311,
-      "persentase_puncak": 72.0
+      "persentase_puncak": 71.2
     },
     {
       "cabang": "Libureng",
-      "jumlah": 412,
-      "persentase": 5.98,
-      "sekolah_unik": 88,
-      "rata_rata_per_sekolah": 4.7,
-      "peserta_berulang": 187,
-      "persentase_retensi": 45.4,
+      "jumlah": 417,
+      "persentase": 5.97,
+      "sekolah_unik": 83,
+      "rata_rata_per_sekolah": 5.0,
+      "peserta_berulang": 189,
+      "persentase_retensi": 45.3,
       "pendaftar_puncak": 223,
-      "persentase_puncak": 54.1
+      "persentase_puncak": 53.5
     },
     {
       "cabang": "Sibulue",
-      "jumlah": 373,
-      "persentase": 5.42,
+      "jumlah": 379,
+      "persentase": 5.43,
       "sekolah_unik": 82,
-      "rata_rata_per_sekolah": 4.5,
-      "peserta_berulang": 209,
-      "persentase_retensi": 56.0,
+      "rata_rata_per_sekolah": 4.6,
+      "peserta_berulang": 213,
+      "persentase_retensi": 56.2,
       "pendaftar_puncak": 223,
-      "persentase_puncak": 59.8
-    },
-    {
-      "cabang": "Barebbo",
-      "jumlah": 335,
-      "persentase": 4.86,
-      "sekolah_unik": 81,
-      "rata_rata_per_sekolah": 4.1,
-      "peserta_berulang": 234,
-      "persentase_retensi": 69.9,
-      "pendaftar_puncak": 238,
-      "persentase_puncak": 71.0
+      "persentase_puncak": 58.8
     },
     {
       "cabang": "Kahu",
-      "jumlah": 331,
-      "persentase": 4.81,
+      "jumlah": 348,
+      "persentase": 4.98,
       "sekolah_unik": 89,
-      "rata_rata_per_sekolah": 3.7,
-      "peserta_berulang": 133,
-      "persentase_retensi": 40.2,
+      "rata_rata_per_sekolah": 3.9,
+      "peserta_berulang": 137,
+      "persentase_retensi": 39.4,
       "pendaftar_puncak": 236,
-      "persentase_puncak": 71.3
+      "persentase_puncak": 67.8
     },
     {
-      "cabang": "Awangpone",
-      "jumlah": 299,
-      "persentase": 4.34,
-      "sekolah_unik": 67,
-      "rata_rata_per_sekolah": 4.5,
-      "peserta_berulang": 202,
-      "persentase_retensi": 67.6,
-      "pendaftar_puncak": 179,
-      "persentase_puncak": 59.9
+      "cabang": "Barebbo",
+      "jumlah": 336,
+      "persentase": 4.81,
+      "sekolah_unik": 79,
+      "rata_rata_per_sekolah": 4.3,
+      "peserta_berulang": 235,
+      "persentase_retensi": 69.9,
+      "pendaftar_puncak": 238,
+      "persentase_puncak": 70.8
     },
     {
       "cabang": "Dua Boccoe",
-      "jumlah": 299,
-      "persentase": 4.34,
-      "sekolah_unik": 66,
+      "jumlah": 302,
+      "persentase": 4.33,
+      "sekolah_unik": 67,
       "rata_rata_per_sekolah": 4.5,
-      "peserta_berulang": 167,
-      "persentase_retensi": 55.9,
+      "peserta_berulang": 168,
+      "persentase_retensi": 55.6,
       "pendaftar_puncak": 189,
-      "persentase_puncak": 63.2
+      "persentase_puncak": 62.6
+    },
+    {
+      "cabang": "Awangpone",
+      "jumlah": 300,
+      "persentase": 4.3,
+      "sekolah_unik": 68,
+      "rata_rata_per_sekolah": 4.4,
+      "peserta_berulang": 203,
+      "persentase_retensi": 67.7,
+      "pendaftar_puncak": 179,
+      "persentase_puncak": 59.7
     },
     {
       "cabang": "Bengo",
-      "jumlah": 283,
-      "persentase": 4.11,
+      "jumlah": 289,
+      "persentase": 4.14,
       "sekolah_unik": 55,
-      "rata_rata_per_sekolah": 5.1,
-      "peserta_berulang": 166,
-      "persentase_retensi": 58.7,
+      "rata_rata_per_sekolah": 5.3,
+      "peserta_berulang": 167,
+      "persentase_retensi": 57.8,
       "pendaftar_puncak": 171,
-      "persentase_puncak": 60.4
+      "persentase_puncak": 59.2
     },
     {
       "cabang": "Tanete Riattang Timur",
-      "jumlah": 279,
-      "persentase": 4.05,
+      "jumlah": 280,
+      "persentase": 4.01,
       "sekolah_unik": 62,
       "rata_rata_per_sekolah": 4.5,
-      "peserta_berulang": 158,
-      "persentase_retensi": 56.6,
+      "peserta_berulang": 159,
+      "persentase_retensi": 56.8,
       "pendaftar_puncak": 144,
-      "persentase_puncak": 51.6
+      "persentase_puncak": 51.4
     },
     {
       "cabang": "Tanete Riattang Barat",
-      "jumlah": 275,
-      "persentase": 3.99,
-      "sekolah_unik": 63,
-      "rata_rata_per_sekolah": 4.4,
-      "peserta_berulang": 192,
-      "persentase_retensi": 69.8,
+      "jumlah": 277,
+      "persentase": 3.97,
+      "sekolah_unik": 62,
+      "rata_rata_per_sekolah": 4.5,
+      "peserta_berulang": 193,
+      "persentase_retensi": 69.7,
       "pendaftar_puncak": 153,
-      "persentase_puncak": 55.6
+      "persentase_puncak": 55.2
     },
     {
       "cabang": "Tellu Siattinge",
-      "jumlah": 274,
-      "persentase": 3.98,
+      "jumlah": 275,
+      "persentase": 3.94,
       "sekolah_unik": 55,
       "rata_rata_per_sekolah": 5.0,
-      "peserta_berulang": 189,
-      "persentase_retensi": 69.0,
+      "peserta_berulang": 190,
+      "persentase_retensi": 69.1,
       "pendaftar_puncak": 172,
-      "persentase_puncak": 62.8
+      "persentase_puncak": 62.5
     },
     {
       "cabang": "Cina",
       "jumlah": 270,
-      "persentase": 3.92,
-      "sekolah_unik": 62,
+      "persentase": 3.87,
+      "sekolah_unik": 61,
       "rata_rata_per_sekolah": 4.4,
       "peserta_berulang": 191,
       "persentase_retensi": 70.7,
@@ -195,162 +196,162 @@
     },
     {
       "cabang": "Mare",
-      "jumlah": 263,
-      "persentase": 3.82,
+      "jumlah": 265,
+      "persentase": 3.8,
       "sekolah_unik": 56,
       "rata_rata_per_sekolah": 4.7,
-      "peserta_berulang": 186,
-      "persentase_retensi": 70.7,
+      "peserta_berulang": 187,
+      "persentase_retensi": 70.6,
       "pendaftar_puncak": 151,
-      "persentase_puncak": 57.4
-    },
-    {
-      "cabang": "Palakka",
-      "jumlah": 254,
-      "persentase": 3.69,
-      "sekolah_unik": 49,
-      "rata_rata_per_sekolah": 5.2,
-      "peserta_berulang": 166,
-      "persentase_retensi": 65.4,
-      "pendaftar_puncak": 178,
-      "persentase_puncak": 70.1
+      "persentase_puncak": 57.0
     },
     {
       "cabang": "Kajuara",
-      "jumlah": 252,
-      "persentase": 3.66,
+      "jumlah": 256,
+      "persentase": 3.67,
       "sekolah_unik": 62,
       "rata_rata_per_sekolah": 4.1,
-      "peserta_berulang": 40,
-      "persentase_retensi": 15.9,
+      "peserta_berulang": 41,
+      "persentase_retensi": 16.0,
       "pendaftar_puncak": 181,
-      "persentase_puncak": 71.8
+      "persentase_puncak": 70.7
+    },
+    {
+      "cabang": "Palakka",
+      "jumlah": 255,
+      "persentase": 3.65,
+      "sekolah_unik": 49,
+      "rata_rata_per_sekolah": 5.2,
+      "peserta_berulang": 166,
+      "persentase_retensi": 65.1,
+      "pendaftar_puncak": 178,
+      "persentase_puncak": 69.8
     },
     {
       "cabang": "Cenrana",
-      "jumlah": 250,
-      "persentase": 3.63,
+      "jumlah": 254,
+      "persentase": 3.64,
       "sekolah_unik": 70,
       "rata_rata_per_sekolah": 3.6,
-      "peserta_berulang": 174,
-      "persentase_retensi": 69.6,
+      "peserta_berulang": 176,
+      "persentase_retensi": 69.3,
       "pendaftar_puncak": 184,
-      "persentase_puncak": 73.6
+      "persentase_puncak": 72.4
     },
     {
       "cabang": "Ponre",
-      "jumlah": 243,
-      "persentase": 3.53,
-      "sekolah_unik": 56,
-      "rata_rata_per_sekolah": 4.3,
-      "peserta_berulang": 141,
+      "jumlah": 245,
+      "persentase": 3.51,
+      "sekolah_unik": 55,
+      "rata_rata_per_sekolah": 4.5,
+      "peserta_berulang": 142,
       "persentase_retensi": 58.0,
       "pendaftar_puncak": 126,
-      "persentase_puncak": 51.9
+      "persentase_puncak": 51.4
     },
     {
       "cabang": "Lappariaja",
-      "jumlah": 239,
-      "persentase": 3.47,
-      "sekolah_unik": 57,
-      "rata_rata_per_sekolah": 4.2,
-      "peserta_berulang": 107,
+      "jumlah": 241,
+      "persentase": 3.45,
+      "sekolah_unik": 56,
+      "rata_rata_per_sekolah": 4.3,
+      "peserta_berulang": 108,
       "persentase_retensi": 44.8,
       "pendaftar_puncak": 140,
-      "persentase_puncak": 58.6
+      "persentase_puncak": 58.1
     },
     {
       "cabang": "Amali",
-      "jumlah": 209,
-      "persentase": 3.04,
-      "sekolah_unik": 52,
-      "rata_rata_per_sekolah": 4.0,
-      "peserta_berulang": 99,
+      "jumlah": 213,
+      "persentase": 3.05,
+      "sekolah_unik": 51,
+      "rata_rata_per_sekolah": 4.2,
+      "peserta_berulang": 101,
       "persentase_retensi": 47.4,
       "pendaftar_puncak": 155,
-      "persentase_puncak": 74.2
-    },
-    {
-      "cabang": "Ulaweng",
-      "jumlah": 203,
-      "persentase": 2.95,
-      "sekolah_unik": 54,
-      "rata_rata_per_sekolah": 3.8,
-      "peserta_berulang": 139,
-      "persentase_retensi": 68.5,
-      "pendaftar_puncak": 109,
-      "persentase_puncak": 53.7
+      "persentase_puncak": 72.8
     },
     {
       "cabang": "Ajangale",
-      "jumlah": 199,
-      "persentase": 2.89,
-      "sekolah_unik": 52,
-      "rata_rata_per_sekolah": 3.8,
-      "peserta_berulang": 129,
-      "persentase_retensi": 64.8,
+      "jumlah": 206,
+      "persentase": 2.95,
+      "sekolah_unik": 53,
+      "rata_rata_per_sekolah": 3.9,
+      "peserta_berulang": 132,
+      "persentase_retensi": 64.1,
       "pendaftar_puncak": 106,
-      "persentase_puncak": 53.3
+      "persentase_puncak": 51.5
     },
     {
-      "cabang": "Bontocani",
-      "jumlah": 192,
-      "persentase": 2.79,
-      "sekolah_unik": 47,
-      "rata_rata_per_sekolah": 4.1,
-      "peserta_berulang": 26,
-      "persentase_retensi": 13.5,
-      "pendaftar_puncak": 133,
-      "persentase_puncak": 69.3
+      "cabang": "Ulaweng",
+      "jumlah": 205,
+      "persentase": 2.94,
+      "sekolah_unik": 54,
+      "rata_rata_per_sekolah": 3.8,
+      "peserta_berulang": 140,
+      "persentase_retensi": 68.3,
+      "pendaftar_puncak": 109,
+      "persentase_puncak": 53.2
     },
     {
       "cabang": "Lamuru",
-      "jumlah": 190,
-      "persentase": 2.76,
+      "jumlah": 196,
+      "persentase": 2.81,
       "sekolah_unik": 43,
-      "rata_rata_per_sekolah": 4.4,
-      "peserta_berulang": 53,
-      "persentase_retensi": 27.9,
+      "rata_rata_per_sekolah": 4.6,
+      "peserta_berulang": 54,
+      "persentase_retensi": 27.6,
       "pendaftar_puncak": 129,
-      "persentase_puncak": 67.9
+      "persentase_puncak": 65.8
+    },
+    {
+      "cabang": "Bontocani",
+      "jumlah": 194,
+      "persentase": 2.78,
+      "sekolah_unik": 49,
+      "rata_rata_per_sekolah": 4.0,
+      "peserta_berulang": 26,
+      "persentase_retensi": 13.4,
+      "pendaftar_puncak": 133,
+      "persentase_puncak": 68.6
     },
     {
       "cabang": "Patimpeng",
-      "jumlah": 172,
-      "persentase": 2.5,
+      "jumlah": 173,
+      "persentase": 2.48,
       "sekolah_unik": 36,
       "rata_rata_per_sekolah": 4.8,
-      "peserta_berulang": 96,
-      "persentase_retensi": 55.8,
+      "peserta_berulang": 97,
+      "persentase_retensi": 56.1,
       "pendaftar_puncak": 74,
-      "persentase_puncak": 43.0
-    },
-    {
-      "cabang": "Tonra",
-      "jumlah": 132,
-      "persentase": 1.92,
-      "sekolah_unik": 23,
-      "rata_rata_per_sekolah": 5.7,
-      "peserta_berulang": 90,
-      "persentase_retensi": 68.2,
-      "pendaftar_puncak": 92,
-      "persentase_puncak": 69.7
+      "persentase_puncak": 42.8
     },
     {
       "cabang": "Salomekko",
-      "jumlah": 129,
-      "persentase": 1.87,
-      "sekolah_unik": 28,
-      "rata_rata_per_sekolah": 4.6,
-      "peserta_berulang": 94,
-      "persentase_retensi": 72.9,
+      "jumlah": 138,
+      "persentase": 1.98,
+      "sekolah_unik": 31,
+      "rata_rata_per_sekolah": 4.5,
+      "peserta_berulang": 99,
+      "persentase_retensi": 71.7,
       "pendaftar_puncak": 82,
-      "persentase_puncak": 63.6
+      "persentase_puncak": 59.4
+    },
+    {
+      "cabang": "Tonra",
+      "jumlah": 134,
+      "persentase": 1.92,
+      "sekolah_unik": 24,
+      "rata_rata_per_sekolah": 5.6,
+      "peserta_berulang": 91,
+      "persentase_retensi": 67.9,
+      "pendaftar_puncak": 92,
+      "persentase_puncak": 68.7
     },
     {
       "cabang": "Tellu Limpoe",
       "jumlah": 97,
-      "persentase": 1.41,
+      "persentase": 1.39,
       "sekolah_unik": 28,
       "rata_rata_per_sekolah": 3.5,
       "peserta_berulang": 79,
@@ -381,8 +382,8 @@
     {
       "tanggal": "2026-11-29",
       "label": "29 Nov 2026",
-      "harian": 449,
-      "kumulatif": 6886
+      "harian": 545,
+      "kumulatif": 6982
     }
   ],
   "tren_jam": [
@@ -416,15 +417,15 @@
     },
     {
       "jam": "07:00",
-      "jumlah": 556
+      "jumlah": 571
     },
     {
       "jam": "08:00",
-      "jumlah": 850
+      "jumlah": 919
     },
     {
       "jam": "09:00",
-      "jumlah": 927
+      "jumlah": 939
     },
     {
       "jam": "10:00",
@@ -487,11 +488,11 @@
     "gender": [
       {
         "gender": "Perempuan",
-        "jumlah": 5229
+        "jumlah": 5298
       },
       {
         "gender": "Laki-laki",
-        "jumlah": 1608
+        "jumlah": 1635
       },
       {
         "gender": "Tidak Diketahui",
@@ -501,19 +502,19 @@
     "usia": [
       {
         "kelompok": "< 30 tahun",
-        "jumlah": 750
+        "jumlah": 759
       },
       {
         "kelompok": "30–39 tahun",
-        "jumlah": 1905
+        "jumlah": 1940
       },
       {
         "kelompok": "40–49 tahun",
-        "jumlah": 2489
+        "jumlah": 2525
       },
       {
         "kelompok": "50+ tahun",
-        "jumlah": 1700
+        "jumlah": 1716
       },
       {
         "kelompok": "Tidak Diketahui",
@@ -523,19 +524,19 @@
     "wilayah_ktp": [
       {
         "wilayah": "Kab. Bone",
-        "jumlah": 6454
+        "jumlah": 6538
       },
       {
         "wilayah": "Luar Sulawesi Selatan",
-        "jumlah": 110
+        "jumlah": 117
       },
       {
         "wilayah": "Kab/Kota Lain di Sul-Sel",
-        "jumlah": 57
+        "jumlah": 60
       },
       {
         "wilayah": "Kota Makassar",
-        "jumlah": 56
+        "jumlah": 57
       },
       {
         "wilayah": "Kab. Sinjai",
@@ -554,12 +555,12 @@
         "jumlah": 17
       },
       {
-        "wilayah": "Kab. Bulukumba",
+        "wilayah": "Kab. Gowa",
         "jumlah": 14
       },
       {
-        "wilayah": "Kab. Gowa",
-        "jumlah": 13
+        "wilayah": "Kab. Bulukumba",
+        "jumlah": 14
       },
       {
         "wilayah": "Kab. Kolaka Utara (Sultra)",
@@ -593,32 +594,32 @@
     "gender_per_jenjang": [
       {
         "jenjang": "SD / MI",
-        "laki_laki": 1008,
-        "perempuan": 3499,
+        "laki_laki": 1023,
+        "perempuan": 3531,
         "tidak_diketahui": 37
       },
       {
         "jenjang": "SMP / MTs",
-        "laki_laki": 414,
-        "perempuan": 899,
+        "laki_laki": 426,
+        "perempuan": 939,
         "tidak_diketahui": 6
       },
       {
         "jenjang": "TK / PAUD / RA",
         "laki_laki": 13,
-        "perempuan": 496,
+        "perempuan": 502,
         "tidak_diketahui": 4
       },
       {
         "jenjang": "SMA / SMK / MA",
-        "laki_laki": 137,
-        "perempuan": 258,
+        "laki_laki": 138,
+        "perempuan": 260,
         "tidak_diketahui": 1
       },
       {
         "jenjang": "Lainnya / Dinas",
-        "laki_laki": 36,
-        "perempuan": 76,
+        "laki_laki": 35,
+        "perempuan": 65,
         "tidak_diketahui": 1
       },
       {
@@ -632,42 +633,42 @@
       {
         "jenjang": "SD / MI",
         "rata_rata_usia": 42.3,
-        "kurang_30": 452,
-        "u30_39": 1273,
-        "u40_49": 1673,
-        "u50_plus": 1116
+        "kurang_30": 455,
+        "u30_39": 1290,
+        "u40_49": 1688,
+        "u50_plus": 1128
       },
       {
         "jenjang": "SMP / MTs",
         "rata_rata_usia": 42.8,
-        "kurang_30": 105,
-        "u30_39": 363,
-        "u40_49": 506,
-        "u50_plus": 336
+        "kurang_30": 107,
+        "u30_39": 383,
+        "u40_49": 527,
+        "u50_plus": 345
       },
       {
         "jenjang": "TK / PAUD / RA",
-        "rata_rata_usia": 40.1,
-        "kurang_30": 127,
+        "rata_rata_usia": 39.9,
+        "kurang_30": 132,
         "u30_39": 102,
-        "u40_49": 160,
+        "u40_49": 161,
         "u50_plus": 121
       },
       {
         "jenjang": "SMA / SMK / MA",
         "rata_rata_usia": 40.0,
-        "kurang_30": 59,
-        "u30_39": 140,
-        "u40_49": 113,
+        "kurang_30": 60,
+        "u30_39": 141,
+        "u40_49": 114,
         "u50_plus": 84
       },
       {
         "jenjang": "Lainnya / Dinas",
-        "rata_rata_usia": 45.2,
-        "kurang_30": 7,
-        "u30_39": 27,
-        "u40_49": 37,
-        "u50_plus": 42
+        "rata_rata_usia": 45.5,
+        "kurang_30": 5,
+        "u30_39": 24,
+        "u40_49": 35,
+        "u50_plus": 37
       },
       {
         "jenjang": "SLB",
@@ -682,23 +683,23 @@
   "jenjang_instansi": [
     {
       "jenjang": "SD / MI",
-      "jumlah": 4544
+      "jumlah": 4591
     },
     {
       "jenjang": "SMP / MTs",
-      "jumlah": 1319
+      "jumlah": 1371
     },
     {
       "jenjang": "TK / PAUD / RA",
-      "jumlah": 513
+      "jumlah": 519
     },
     {
       "jenjang": "SMA / SMK / MA",
-      "jumlah": 396
+      "jumlah": 399
     },
     {
       "jenjang": "Lainnya / Dinas",
-      "jumlah": 113
+      "jumlah": 101
     },
     {
       "jenjang": "SLB",
@@ -709,29 +710,29 @@
     "status": [
       {
         "label": "Negeri / Instansi Pemerintah",
-        "jumlah": 5913
+        "jumlah": 5996
       },
       {
         "label": "Belum Teridentifikasi",
-        "jumlah": 851
+        "jumlah": 862
       },
       {
         "label": "Swasta / Yayasan",
-        "jumlah": 122
+        "jumlah": 124
       }
     ],
     "jalur": [
       {
         "label": "Umum / Dikdasmen",
-        "jumlah": 6483
+        "jumlah": 6580
       },
       {
         "label": "Madrasah / Kemenag",
-        "jumlah": 285
+        "jumlah": 297
       },
       {
         "label": "Lainnya / Dinas",
-        "jumlah": 118
+        "jumlah": 105
       }
     ]
   },
@@ -739,32 +740,32 @@
     "status_2026": [
       {
         "status": "MENUNGGU_WHATSAPP",
-        "jumlah": 6886
+        "jumlah": 6982
       }
     ],
-    "antrean_wa_total": 10491,
+    "antrean_wa_total": 10587,
     "antrean_wa_status": [
       {
         "status": "PENDING",
-        "jumlah": 10491
+        "jumlah": 10587
       }
     ]
   },
   "kualitas_input": {
-    "nik_valid": 6837,
+    "nik_valid": 6933,
     "nik_tanggal_tidak_standar": 47,
     "nik_bukan_16_digit": 2,
-    "telepon_valid": 6847,
-    "telepon_tidak_standar": 39
+    "telepon_valid": 6978,
+    "telepon_tidak_standar": 4
   },
   "kualitas_instansi": {
-    "total_teks_unik_mentah": 1848,
-    "total_sekolah_kanonik": 1526,
-    "jumlah_sekolah_multi_variasi": 297,
+    "total_teks_unik_mentah": 1825,
+    "total_sekolah_kanonik": 1525,
+    "jumlah_sekolah_multi_variasi": 281,
     "pola_karakter": [
       {
         "pola": "Awalan 'UPT'",
-        "jumlah_baris": 1126,
+        "jumlah_baris": 1145,
         "contoh": [
           "UPT SD INPRES 3/77 TONDONG",
           "UPT SD INPRES 12/79 SADAR"
@@ -772,26 +773,18 @@
       },
       {
         "pola": "Tanda Hubung (-)",
-        "jumlah_baris": 103,
+        "jumlah_baris": 105,
         "contoh": [
-          "SD INPRES 5/81 PONRE-PONRE+PONRE",
+          "SD INPRES 5/81 PONRE-PONRE",
           "TK AL-FAJRI"
         ]
       },
       {
         "pola": "Tanda Titik (.)",
-        "jumlah_baris": 92,
+        "jumlah_baris": 95,
         "contoh": [
           "UPT SDN 293 PATTUKU KEC. BINTOCANI",
           "SDN 260 MASAGO KEC.PATIMPENG"
-        ]
-      },
-      {
-        "pola": "Tanda Koma (,)",
-        "jumlah_baris": 78,
-        "contoh": [
-          "BUNE, SD INPRES 3/77 BUNE",
-          "TK, IDHATA. 1 KEC T.RIATTANG"
         ]
       },
       {
@@ -812,18 +805,18 @@
       },
       {
         "pola": "Spasi Ganda / Awal-Akhir",
-        "jumlah_baris": 10,
+        "jumlah_baris": 12,
         "contoh": [
           "TK PRIMADONA",
           "TK MATTIRO DECENG"
         ]
       },
       {
-        "pola": "Karakter Tambahan (+)",
+        "pola": "Tanda Koma (,)",
         "jumlah_baris": 8,
         "contoh": [
-          "SD INPRES 5/81 PONRE-PONRE+PONRE",
-          "SD INPRES 6/75 WAEKECCE'E+"
+          "TK, IDHATA. 1 KEC T.RIATTANG",
+          "SDN 241 KADAI, KEC. MARE"
         ]
       },
       {
@@ -875,6 +868,25 @@
         ]
       },
       {
+        "nama_kanonik": "SDI 12/79 POLEWALI",
+        "total_peserta": 30,
+        "jumlah_variasi": 3,
+        "variasi": [
+          {
+            "teks": "UPT SD INPRES 12/79 POLEWALI",
+            "jumlah": 19
+          },
+          {
+            "teks": "SD INPRES 12/79 POLEWALI",
+            "jumlah": 8
+          },
+          {
+            "teks": "SD INPRES 12 /79 POLEWALI",
+            "jumlah": 3
+          }
+        ]
+      },
+      {
         "nama_kanonik": "SMPN 1 KAHU",
         "total_peserta": 30,
         "jumlah_variasi": 2,
@@ -886,25 +898,6 @@
           {
             "teks": "UPT SMPN 1 KAHU",
             "jumlah": 14
-          }
-        ]
-      },
-      {
-        "nama_kanonik": "SDI 12/79 POLEWALI",
-        "total_peserta": 28,
-        "jumlah_variasi": 3,
-        "variasi": [
-          {
-            "teks": "UPT SD INPRES 12/79 POLEWALI",
-            "jumlah": 17
-          },
-          {
-            "teks": "SD INPRES 12/79 POLEWALI",
-            "jumlah": 8
-          },
-          {
-            "teks": "SD INPRES 12 /79 POLEWALI",
-            "jumlah": 3
           }
         ]
       },
@@ -1054,15 +1047,15 @@
       "jumlah": 28
     },
     {
-      "instansi": "SMAN 12 BONE",
-      "cabang": "Sibulue",
-      "jenjang": "SMA / SMK / MA",
-      "jumlah": 27
-    },
-    {
       "instansi": "SMPN 1 WATAMPONE",
       "cabang": "Tanete Riattang",
       "jenjang": "SMP / MTs",
+      "jumlah": 28
+    },
+    {
+      "instansi": "SMAN 12 BONE",
+      "cabang": "Sibulue",
+      "jenjang": "SMA / SMK / MA",
       "jumlah": 27
     },
     {
@@ -1072,15 +1065,15 @@
       "jumlah": 26
     },
     {
-      "instansi": "MAN 3 BONE",
-      "cabang": "Bengo",
-      "jenjang": "SMA / SMK / MA",
-      "jumlah": 23
-    },
-    {
       "instansi": "SMPN 4 WATAMPONE",
       "cabang": "Tanete Riattang",
       "jenjang": "SMP / MTs",
+      "jumlah": 25
+    },
+    {
+      "instansi": "MAN 3 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SMA / SMK / MA",
       "jumlah": 23
     },
     {
@@ -1102,10 +1095,22 @@
       "jumlah": 20
     },
     {
+      "instansi": "MIN 6 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SD / MI",
+      "jumlah": 20
+    },
+    {
       "instansi": "SMAN 28 BONE",
       "cabang": "Ponre",
       "jenjang": "SMA / SMK / MA",
       "jumlah": 20
+    },
+    {
+      "instansi": "UPT SD INPRES 12/79 POLEWALI",
+      "cabang": "Sibulue",
+      "jenjang": "SD / MI",
+      "jumlah": 19
     },
     {
       "instansi": "SMPN 6 WATAMPONE",
@@ -1120,16 +1125,10 @@
       "jumlah": 19
     },
     {
-      "instansi": "MIN 6 BONE",
-      "cabang": "Bengo",
-      "jenjang": "SD / MI",
-      "jumlah": 18
-    },
-    {
-      "instansi": "UPT SD INPRES 12/79 POLEWALI",
+      "instansi": "SMPN 8 WATAMPONE",
       "cabang": "Tanete Riattang Barat",
-      "jenjang": "SD / MI",
-      "jumlah": 17
+      "jenjang": "SMP / MTs",
+      "jumlah": 16
     },
     {
       "instansi": "SMPN 2 WATAMPONE",
@@ -1168,9 +1167,9 @@
       "jumlah": 16
     },
     {
-      "instansi": "SMPN 8 WATAMPONE",
-      "cabang": "Tanete Riattang Barat",
-      "jenjang": "SMP / MTs",
+      "instansi": "SDN 14 BIRU",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SD / MI",
       "jumlah": 15
     },
     {
@@ -1188,12 +1187,6 @@
     {
       "instansi": "SDN 27 PASSIPPO",
       "cabang": "Palakka",
-      "jenjang": "SD / MI",
-      "jumlah": 14
-    },
-    {
-      "instansi": "SDN 14 BIRU",
-      "cabang": "Tanete Riattang",
       "jenjang": "SD / MI",
       "jumlah": 14
     },
@@ -1240,6 +1233,12 @@
       "jumlah": 13
     },
     {
+      "instansi": "SD INPRES 10/73 PALATTAE",
+      "cabang": "Kahu",
+      "jenjang": "SD / MI",
+      "jumlah": 13
+    },
+    {
       "instansi": "SMPN 2 AWANGPONE",
       "cabang": "Awangpone",
       "jenjang": "SMP / MTs",
@@ -1270,6 +1269,12 @@
       "jumlah": 12
     },
     {
+      "instansi": "SD INPRES 12/79 SEBERANG",
+      "cabang": "Lamuru",
+      "jenjang": "SD / MI",
+      "jumlah": 12
+    },
+    {
       "instansi": "SMPN 2 CINA",
       "cabang": "Cina",
       "jenjang": "SMP / MTs",
@@ -1294,6 +1299,12 @@
       "jumlah": 12
     },
     {
+      "instansi": "SD INPRES 6/75 MAJANG",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SD / MI",
+      "jumlah": 12
+    },
+    {
       "instansi": "SMPN 1 LIBURENG",
       "cabang": "Libureng",
       "jenjang": "SMP / MTs",
@@ -1315,24 +1326,6 @@
       "instansi": "UPT SMPN 1 LAMURU",
       "cabang": "Lamuru",
       "jenjang": "SMP / MTs",
-      "jumlah": 12
-    },
-    {
-      "instansi": "SDN 280 PALAKKA",
-      "cabang": "Kahu",
-      "jenjang": "SD / MI",
-      "jumlah": 12
-    },
-    {
-      "instansi": "SMPN SATAP 3 BAREBBO",
-      "cabang": "Barebbo",
-      "jenjang": "SMP / MTs",
-      "jumlah": 12
-    },
-    {
-      "instansi": "SMAN 11 BONE",
-      "cabang": "Libureng",
-      "jenjang": "SMA / SMK / MA",
       "jumlah": 12
     }
   ],
@@ -1359,6 +1352,13 @@
       "jumlah_variasi": 2
     },
     {
+      "instansi": "SDI 12/79 POLEWALI",
+      "cabang": "Sibulue",
+      "jenjang": "SD / MI",
+      "jumlah": 30,
+      "jumlah_variasi": 3
+    },
+    {
       "instansi": "SMPN 1 TELLU SIATTINGE",
       "cabang": "Tellu Siattinge",
       "jenjang": "SMP / MTs",
@@ -1373,17 +1373,10 @@
       "jumlah_variasi": 2
     },
     {
-      "instansi": "SDI 12/79 POLEWALI",
-      "cabang": "Tanete Riattang Barat",
-      "jenjang": "SD / MI",
-      "jumlah": 28,
-      "jumlah_variasi": 3
-    },
-    {
       "instansi": "SMPN 1 WATAMPONE",
       "cabang": "Tanete Riattang",
       "jenjang": "SMP / MTs",
-      "jumlah": 27,
+      "jumlah": 28,
       "jumlah_variasi": 1
     },
     {
@@ -1401,16 +1394,16 @@
       "jumlah_variasi": 2
     },
     {
-      "instansi": "MAN 3 BONE",
-      "cabang": "Bengo",
-      "jenjang": "SMA / SMK / MA",
-      "jumlah": 23,
-      "jumlah_variasi": 1
-    },
-    {
       "instansi": "SMPN 4 WATAMPONE",
       "cabang": "Tanete Riattang",
       "jenjang": "SMP / MTs",
+      "jumlah": 25,
+      "jumlah_variasi": 1
+    },
+    {
+      "instansi": "MAN 3 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SMA / SMK / MA",
       "jumlah": 23,
       "jumlah_variasi": 1
     },
@@ -1436,6 +1429,13 @@
       "jumlah_variasi": 1
     },
     {
+      "instansi": "MIN 6 BONE",
+      "cabang": "Bengo",
+      "jenjang": "SD / MI",
+      "jumlah": 20,
+      "jumlah_variasi": 1
+    },
+    {
       "instansi": "SMAN 28 BONE",
       "cabang": "Ponre",
       "jenjang": "SMA / SMK / MA",
@@ -1454,13 +1454,6 @@
       "cabang": "Tanete Riattang Barat",
       "jenjang": "SD / MI",
       "jumlah": 19,
-      "jumlah_variasi": 1
-    },
-    {
-      "instansi": "MIN 6 BONE",
-      "cabang": "Bengo",
-      "jenjang": "SD / MI",
-      "jumlah": 18,
       "jumlah_variasi": 1
     },
     {
@@ -1483,6 +1476,13 @@
       "jenjang": "SMP / MTs",
       "jumlah": 17,
       "jumlah_variasi": 3
+    },
+    {
+      "instansi": "SMPN 8 WATAMPONE",
+      "cabang": "Tanete Riattang Barat",
+      "jenjang": "SMP / MTs",
+      "jumlah": 16,
+      "jumlah_variasi": 1
     },
     {
       "instansi": "SDN 27 PASSIPPO",
@@ -1520,18 +1520,18 @@
       "jumlah_variasi": 1
     },
     {
-      "instansi": "SMPN 8 WATAMPONE",
-      "cabang": "Tanete Riattang Barat",
-      "jenjang": "SMP / MTs",
-      "jumlah": 15,
-      "jumlah_variasi": 1
-    },
-    {
       "instansi": "SMPN 4 SIBULUE",
       "cabang": "Sibulue",
       "jenjang": "SMP / MTs",
       "jumlah": 15,
       "jumlah_variasi": 2
+    },
+    {
+      "instansi": "SDN 14 BIRU",
+      "cabang": "Tanete Riattang",
+      "jenjang": "SD / MI",
+      "jumlah": 15,
+      "jumlah_variasi": 1
     },
     {
       "instansi": "SMPN 2 CINA",
@@ -1545,13 +1545,6 @@
       "cabang": "Tanete Riattang Timur",
       "jenjang": "SMP / MTs",
       "jumlah": 15,
-      "jumlah_variasi": 1
-    },
-    {
-      "instansi": "SDN 14 BIRU",
-      "cabang": "Tanete Riattang",
-      "jenjang": "SD / MI",
-      "jumlah": 14,
       "jumlah_variasi": 1
     },
     {
@@ -1646,9 +1639,23 @@
       "jumlah_variasi": 2
     },
     {
+      "instansi": "SDI 10/73 PALATTAE",
+      "cabang": "Kahu",
+      "jenjang": "SD / MI",
+      "jumlah": 13,
+      "jumlah_variasi": 1
+    },
+    {
       "instansi": "SMAN 16 BONE",
       "cabang": "Awangpone",
       "jenjang": "SMA / SMK / MA",
+      "jumlah": 13,
+      "jumlah_variasi": 2
+    },
+    {
+      "instansi": "SMPN 3 KAHU",
+      "cabang": "Kahu",
+      "jenjang": "SMP / MTs",
       "jumlah": 13,
       "jumlah_variasi": 2
     },
@@ -1672,20 +1679,6 @@
       "jenjang": "SD / MI",
       "jumlah": 12,
       "jumlah_variasi": 2
-    },
-    {
-      "instansi": "SMPN 2 LIBURENG",
-      "cabang": "Libureng",
-      "jenjang": "SMP / MTs",
-      "jumlah": 12,
-      "jumlah_variasi": 1
-    },
-    {
-      "instansi": "SDI 12/79 TORO",
-      "cabang": "Tanete Riattang Timur",
-      "jenjang": "SD / MI",
-      "jumlah": 12,
-      "jumlah_variasi": 3
     }
   ]
 }

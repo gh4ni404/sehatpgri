@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Generate aggregated, privacy-safe statistics JSON from PGRI Sehat Data 2026.xlsx."""
+"""Generate aggregated, privacy-safe statistics JSON from an Excel (.xlsx) file.
 
+Flexible usage:
+  python3 scripts/generate_stats.py
+  python3 scripts/generate_stats.py --input "assets/docs/Data Baru.xlsx"
+"""
+
+import argparse
 import datetime
+import glob
 import json
 import os
 import re
@@ -13,8 +20,8 @@ NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 EXCEL_EPOCH = datetime.datetime(1899, 12, 30)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XLSX_PATH = os.path.join(BASE_DIR, "assets", "docs", "PGRI Sehat Data 2026.xlsx")
-OUT_PATH = os.path.join(BASE_DIR, "assets", "data", "statistik-2026.json")
+DOCS_DIR = os.path.join(BASE_DIR, "assets", "docs")
+DEFAULT_OUT_PATH = os.path.join(BASE_DIR, "assets", "data", "statistik-2026.json")
 
 KABUPATEN_CODES = {
     "7308": "Kab. Bone",
@@ -33,6 +40,37 @@ KABUPATEN_CODES = {
     "7408": "Kab. Kolaka Utara (Sultra)",
 }
 
+HEADERLESS_2025_COLS = [
+    "timestamp",
+    "nomor_pendaftaran",
+    "nik",
+    "nama",
+    "kategori",
+    "instansi",
+    "telepon",
+    "alamat",
+    "status_whatsapp",
+    "kecamatan",
+]
+
+
+def col_letters_to_index(col: str) -> int:
+    idx = 0
+    for ch in col:
+        idx = idx * 26 + (ord(ch) - ord("A") + 1)
+    return idx - 1
+
+
+def find_default_xlsx() -> str:
+    candidates = sorted(
+        glob.glob(os.path.join(DOCS_DIR, "*.xlsx")),
+        key=os.path.getmtime,
+        reverse=True,
+    )
+    if not candidates:
+        raise FileNotFoundError(f"Tidak ditemukan file .xlsx di {DOCS_DIR}")
+    return candidates[0]
+
 
 def excel_serial_to_dt(serial_str: str) -> datetime.datetime | None:
     try:
@@ -41,15 +79,17 @@ def excel_serial_to_dt(serial_str: str) -> datetime.datetime | None:
         return None
 
 
-def parse_sheet(z: zipfile.ZipFile, shared: list[str], target: str) -> list[dict[str, str]]:
+def parse_raw_sheet(z: zipfile.ZipFile, shared: list[str], target: str) -> list[list[str]]:
     root = ET.fromstring(z.read(target))
-    rows: list[dict[str, str]] = []
+    rows: list[list[str]] = []
     for r in root.findall(".//m:sheetData/m:row", NS):
-        vals: dict[str, str] = {}
+        cells: dict[int, str] = {}
+        max_idx = -1
         for c in r.findall("m:c", NS):
             ref = c.attrib.get("r", "")
             col_match = re.match(r"[A-Z]+", ref)
-            col = col_match.group(0) if col_match else ""
+            idx = col_letters_to_index(col_match.group(0)) if col_match else (max_idx + 1)
+            max_idx = max(max_idx, idx)
             t = c.attrib.get("t", "")
             v_el = c.find("m:v", NS)
             is_el = c.find("m:is", NS)
@@ -60,10 +100,33 @@ def parse_sheet(z: zipfile.ZipFile, shared: list[str], target: str) -> list[dict
                 val = "".join(x.text or "" for x in is_el.findall(".//m:t", NS))
             elif v_el is not None and v_el.text is not None:
                 val = v_el.text
-            vals[col] = val
-        if any(str(v).strip() for v in vals.values()):
-            rows.append(vals)
+            cells[idx] = val
+        if max_idx >= 0:
+            row_list = [cells.get(i, "") for i in range(max_idx + 1)]
+            if any(str(v).strip() for v in row_list):
+                rows.append(row_list)
     return rows
+
+
+def rows_to_dicts(raw_rows: list[list[str]], default_headers: list[str] | None = None) -> list[dict[str, str]]:
+    if not raw_rows:
+        return []
+    first_lower = [str(c).strip().lower() for c in raw_rows[0]]
+    has_header = any(h in first_lower for h in ("nik", "timestamp", "nomor_pendaftaran", "instansi", "status"))
+    if has_header:
+        headers = [re.sub(r"\s+", "_", str(c).strip().lower()) for c in raw_rows[0]]
+        data_rows = raw_rows[1:]
+    elif default_headers is not None:
+        headers = default_headers
+        data_rows = raw_rows
+    else:
+        raise ValueError("Sheet tidak memiliki baris header yang dikenali.")
+
+    records: list[dict[str, str]] = []
+    for r in data_rows:
+        rec = {headers[i]: (r[i] if i < len(r) else "") for i in range(len(headers)) if headers[i]}
+        records.append(rec)
+    return records
 
 
 def classify_instansi(name: str) -> str:
@@ -133,8 +196,29 @@ def normalize_phone_digits(raw_phone: str) -> str:
         return re.sub(r"\D", "", s)
 
 
+def resolve_primary_sheet(sheet_targets: dict[str, str], preferred: str) -> str:
+    if preferred in sheet_targets:
+        return preferred
+    for name in sheet_targets:
+        low = name.lower()
+        if "copy" not in low and "queue" not in low and "2025" not in low and "reg" in low:
+            return name
+    raise KeyError(f"Sheet utama '{preferred}' tidak ditemukan. Sheet tersedia: {list(sheet_targets.keys())}")
+
+
 def main() -> None:
-    with zipfile.ZipFile(XLSX_PATH, "r") as z:
+    parser = argparse.ArgumentParser(description="Generate statistik-2026.json dari file Excel PGRI.")
+    parser.add_argument("-i", "--input", help="Path file .xlsx (opsional; otomatis mendeteksi .xlsx terbaru di assets/docs/)")
+    parser.add_argument("-o", "--output", default=DEFAULT_OUT_PATH, help="Path file JSON output")
+    parser.add_argument("--sheet-2026", default="tb_reg_sehat", help="Nama sheet data utama 2026")
+    parser.add_argument("--sheet-2025", default="tb_reg_sehat_2025", help="Nama sheet data pembanding 2025")
+    parser.add_argument("--sheet-wa", default="whatsapp_queue", help="Nama sheet antrean WhatsApp")
+    args = parser.parse_args()
+
+    xlsx_path = os.path.abspath(args.input) if args.input else find_default_xlsx()
+    out_path = os.path.abspath(args.output)
+
+    with zipfile.ZipFile(xlsx_path, "r") as z:
         shared: list[str] = []
         if "xl/sharedStrings.xml" in z.namelist():
             ss_root = ET.fromstring(z.read("xl/sharedStrings.xml"))
@@ -154,9 +238,26 @@ def main() -> None:
                 target = rel_map[rid].lstrip("/")
             sheet_targets[name] = target
 
-        rows_2026 = parse_sheet(z, shared, sheet_targets["tb_reg_sehat"])[1:]
-        rows_2025 = parse_sheet(z, shared, sheet_targets["tb_reg_sehat_2025"])
-        rows_wa_queue = parse_sheet(z, shared, sheet_targets["whatsapp_queue"])[1:]
+        primary_sheet = resolve_primary_sheet(sheet_targets, args.sheet_2026)
+        rows_2026 = rows_to_dicts(parse_raw_sheet(z, shared, sheet_targets[primary_sheet]))
+        if not rows_2026:
+            raise ValueError(f"Sheet '{primary_sheet}' kosong.")
+
+        required_cols = {"nik", "instansi", "kecamatan"}
+        missing_cols = required_cols - set(rows_2026[0].keys())
+        if missing_cols:
+            raise ValueError(f"Kolom wajib tidak ditemukan di '{primary_sheet}': {sorted(missing_cols)}")
+
+        rows_2025 = (
+            rows_to_dicts(parse_raw_sheet(z, shared, sheet_targets[args.sheet_2025]), HEADERLESS_2025_COLS)
+            if args.sheet_2025 in sheet_targets
+            else []
+        )
+        rows_wa_queue = (
+            rows_to_dicts(parse_raw_sheet(z, shared, sheet_targets[args.sheet_wa]))
+            if args.sheet_wa in sheet_targets
+            else []
+        )
 
     total_2026 = len(rows_2026)
     total_2025 = len(rows_2025)
@@ -202,18 +303,19 @@ def main() -> None:
     phone_invalid_count = 0
 
     for row in rows_2025:
-        nik25 = re.sub(r"\D", "", str(row.get("C", "")))
+        nik25 = re.sub(r"\D", "", str(row.get("nik", "")))
         if len(nik25) == 16:
             niks_2025.add(nik25)
-        inst25 = re.sub(r"\s+", " ", row.get("F", "").strip())
+        inst25 = re.sub(r"\s+", " ", str(row.get("instansi", "")).strip())
         jenjang_2025_counter[classify_instansi(inst25) if inst25 else "Lainnya / Dinas"] += 1
 
     for row in rows_wa_queue:
-        st = row.get("I", "").strip() or "TIDAK_DIKETAHUI"
-        wa_queue_counter[st] += 1
+        st = str(row.get("status", "")).strip()
+        if st:
+            wa_queue_counter[st] += 1
 
     for row in rows_2026:
-        dt = excel_serial_to_dt(row.get("A", ""))
+        dt = excel_serial_to_dt(row.get("timestamp", ""))
         date_str = ""
         if dt is not None:
             timestamps.append(dt)
@@ -221,21 +323,22 @@ def main() -> None:
             daily_counter[date_str] += 1
             hourly_counter[dt.hour] += 1
 
-        cabang = row.get("J", "").strip() or "Tidak Diketahui"
+        cabang = str(row.get("kecamatan", "")).strip() or "Tidak Diisi"
         cabang_counter[cabang] += 1
         if date_str:
             cabang_daily[cabang][date_str] += 1
 
-        wa_st = row.get("I", "").strip() or "TIDAK_DIKETAHUI"
-        wa_2026_counter[wa_st] += 1
+        wa_st = str(row.get("status_whatsapp", "")).strip()
+        if wa_st:
+            wa_2026_counter[wa_st] += 1
 
-        phone_digits = normalize_phone_digits(row.get("G", ""))
+        phone_digits = normalize_phone_digits(row.get("telepon", ""))
         if 9 <= len(phone_digits) <= 14:
             phone_valid_count += 1
         else:
             phone_invalid_count += 1
 
-        raw_inst_orig = row.get("F", "")
+        raw_inst_orig = str(row.get("instansi", ""))
         raw_inst = re.sub(r"\s+", " ", raw_inst_orig.strip())
         jenjang = classify_instansi(raw_inst) if raw_inst else "Lainnya / Dinas"
         jenjang_2026_counter[jenjang] += 1
@@ -260,7 +363,7 @@ def main() -> None:
             status_sekolah_counter["Belum Teridentifikasi"] += 1
             jalur_sekolah_counter["Lainnya / Dinas"] += 1
 
-        nik = re.sub(r"\D", "", str(row.get("C", "")))
+        nik = re.sub(r"\D", "", str(row.get("nik", "")))
         if len(nik) == 16:
             niks_2026.add(nik)
             if nik in niks_2025:
@@ -483,7 +586,8 @@ def main() -> None:
         "metadata": {
             "event": "Jalan Sehat PGRI Bone Beramal 2026",
             "subtitle": "HUT PGRI ke-81 & HGN 2026 Bersama KORPRI",
-            "sumber": "PGRI Sehat Data 2026.xlsx",
+            "sumber": os.path.basename(xlsx_path),
+            "sheet_utama": primary_sheet,
             "rentang_waktu": {
                 "mulai": min_ts.strftime("%d %b %Y %H:%M") if min_ts else "-",
                 "terakhir": max_ts.strftime("%d %b %Y %H:%M") if max_ts else "-",
@@ -543,13 +647,13 @@ def main() -> None:
         "top_instansi_kanonik": top_instansi_kanonik,
     }
 
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Generated {OUT_PATH}: {total_2026} records, {len(canonical_variants)} canonical schools, "
-        f"NIK valid={nik_valid_count}, phone valid={phone_valid_count}"
+        f"Generated {out_path} from {os.path.basename(xlsx_path)} [{primary_sheet}]: "
+        f"{total_2026} records, {len(canonical_variants)} canonical schools"
     )
 
 
